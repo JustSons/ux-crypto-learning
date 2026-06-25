@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Welcome to Crypkan | Select Your Journey</title>
+<title>Welcome to CrypKan | Select Your Journey</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -138,14 +138,12 @@
 </style>
 
 </head>
-<body class="bg-background text-on-background font-body-md crypto-grid min-h-screen selection:bg-primary/30">
+<body class="bg-background text-on-background font-body-md crypto-grid min-h-screen flex flex-col justify-center selection:bg-primary/30">
 <!-- Header Section -->
-<header class="flex flex-col items-center pt-12 pb-16 px-gutter">
+<header class="flex flex-col items-center px-gutter pt-8 pb-12">
 <div class="flex items-center gap-3 mb-6">
-<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center shadow-[0_0_20px_rgba(192,193,255,0.4)]">
-<span class="material-symbols-outlined text-on-primary text-[32px]" data-icon="currency_bitcoin">currency_bitcoin</span>
-</div>
-<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Crypkan</h1>
+<img src="Crypkan.png" alt="CrypKan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight m-0" style="font-weight:800; font-size:32px; letter-spacing:-0.02em; margin-left:-10px;">CrypKan</h1>
 </div>
 <h2 class="font-display-lg text-display-lg text-center mb-4 max-w-2xl text-on-surface">Choose your learning path</h2>
 <p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-lg">
@@ -153,7 +151,7 @@
         </p>
 </header>
 <!-- Selection Grid -->
-<main class="max-w-6xl mx-auto px-gutter pb-24">
+<main class="max-w-5xl w-full mx-auto px-gutter pb-16">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
 <!-- Beginner Card -->
 <button class="glass-card p-8 rounded-xl text-left flex flex-col group relative overflow-hidden" onclick="selectLevel(this, 'beginner')">

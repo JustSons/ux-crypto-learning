@@ -1,5 +1,5 @@
 /* ========================================
-   Crypkan - Shared JavaScript
+   CrypKan - Shared JavaScript
    ======================================== */
 
 // Navigation Routes Configuration
@@ -137,8 +137,8 @@ function standardizeSidebarGlobally() {
         brandContainer.style.cssText = 'padding:0 24px; margin-bottom:32px; display:block;';
         brandContainer.innerHTML = `
           <a href="dashboard_market_overview_2.html" class="flex items-center gap-3" style="text-decoration:none; display:flex; align-items:center; gap:0px;">
-            <img src="Crypkan.png" alt="Crypkan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
-            <span class="text-headline-md font-bold text-primary m-0" style="font-size:19px; line-height:26px; font-weight:800; color:#c0c1ff; margin:0 0 0 -14px; white-space:nowrap; letter-spacing:-0.02em;">Crypkan</span>
+            <img src="CrypKan.png" alt="CrypKan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
+            <span class="text-headline-md font-bold text-primary m-0" style="font-size:19px; line-height:26px; font-weight:800; color:#c0c1ff; margin:0 0 0 -14px; white-space:nowrap; letter-spacing:-0.02em;">CrypKan</span>
           </a>
         `;
         const oldSub = aside.querySelector('.sub');
