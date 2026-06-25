@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crypkan | Market News</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared-styles.css"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#07006c",
+                    "on-primary-container": "#0d0096",
+                    "outline": "#908fa0",
+                    "on-secondary-fixed": "#000767",
+                    "surface-dim": "#13131b",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-tertiary-container": "#000703",
+                    "surface-container": "#1f1f27",
+                    "outline-variant": "#464554",
+                    "inverse-surface": "#e4e1ed",
+                    "primary-container": "#8083ff",
+                    "on-surface": "#e4e1ed",
+                    "tertiary": "#4edea3",
+                    "on-tertiary-fixed": "#002113",
+                    "on-secondary-fixed-variant": "#2f3aa3",
+                    "primary": "#c0c1ff",
+                    "surface-container-high": "#292932",
+                    "primary-fixed": "#e1e0ff",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "on-secondary": "#131e8c",
+                    "surface-container-low": "#1b1b23",
+                    "secondary-fixed-dim": "#bdc2ff",
+                    "on-tertiary": "#003824",
+                    "on-background": "#e4e1ed",
+                    "on-secondary-container": "#a8afff",
+                    "error": "#ffb4ab",
+                    "on-error": "#690005",
+                    "surface": "#13131b",
+                    "secondary-container": "#2f3aa3",
+                    "inverse-on-surface": "#303038",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "on-error-container": "#ffdad6",
+                    "tertiary-container": "#00885d",
+                    "surface-bright": "#393841",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "secondary": "#bdc2ff",
+                    "surface-container-lowest": "#0d0d15",
+                    "on-surface-variant": "#c7c4d7",
+                    "inverse-primary": "#494bd6",
+                    "surface-container-highest": "#34343d",
+                    "secondary-fixed": "#e0e0ff",
+                    "background": "#13131b",
+                    "surface-variant": "#34343d",
+                    "surface-tint": "#c0c1ff",
+                    "on-primary": "#1000a9",
+                    "error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "card-padding": "24px",
+                    "gutter": "16px",
+                    "section-gap": "48px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "mono-data": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #13131b;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #464554;
+            border-radius: 10px;
+        }
+    </style>
+
+<style id="bc-prototype-hotfix-style">
+  a[href="#"], button, article, .glass-card, [role="button"] { cursor: pointer; }
+  .bc-click-toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 99999; padding: 10px 14px; border-radius: 999px;
+    background: rgba(31,31,39,.94); color: #e4e1ed; border: 1px solid rgba(192,193,255,.35);
+    font: 600 12px/1.2 Inter, system-ui, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  }
+  .bc-click-toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+</style>
+
+</head>
+<body class="bg-background text-on-background selection:bg-primary/30">
+<div class="min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-6 space-y-4 z-50 overflow-y-auto fixed left-0 top-0 w-[280px] bg-surface-container border-r border-outline-variant">
+<div class="px-6 mb-8 shrink-0" style="padding:0 24px; margin-bottom:32px;">
+<a href="dashboard_market_overview_2.html" class="flex items-center gap-3" style="text-decoration:none; display:flex; align-items:center; gap:0px;">
+<img src="Crypkan.png" alt="Crypkan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
+<span class="text-headline-md font-bold text-primary m-0" style="font-size:19px; line-height:26px; font-weight:800; color:#c0c1ff; margin:0 0 0 -14px; white-space:nowrap; letter-spacing:-0.02em;">Crypkan</span>
+</a>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="dashboard_market_overview_2.html"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-primary font-bold bg-primary/10 border-r-4 border-primary" href="market_news_analysis.html"><span class="material-symbols-outlined">newspaper</span><span>Market News</span></a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="community_safe_discussions.html"><span class="material-symbols-outlined">groups</span><span>Community</span></a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="education_learning_path.html"><span class="material-symbols-outlined">school</span><span>Education</span></a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="simulation_guided_trading.html"><span class="material-symbols-outlined">monitoring</span><span>Simulation</span></a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="glossary_blockchain_defined_interactive.html"><span class="material-symbols-outlined">menu_book</span><span>Glossary</span></a>
+</nav>
+<div class="px-6 pt-6 mt-auto pb-6">
+<a href="prototype-map.html" class="w-full bg-surface-container-high text-on-surface-variant border border-outline-variant py-3 rounded-xl font-bold text-label-sm hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2" style="text-decoration:none"><span class="material-symbols-outlined text-[18px]">map</span>Prototype Map</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-[280px] min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-16 px-4 md:px-8 sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]" style="pointer-events:none;z-index:1;top:50%;transform:translateY(-50%)">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-2 text-label-md w-64 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all" placeholder="Search market news..." type="text" style="padding-left:2.5rem"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<a href="notifications_center.html" class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-xl transition-all" title="Notifications" style="text-decoration:none"><span class="material-symbols-outlined">notifications</span></a>
+<a href="settings_preferences.html" class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-xl transition-all" title="Settings" style="text-decoration:none"><span class="material-symbols-outlined">settings</span></a>
+<a href="wallet_connect.html" class="hidden lg:block bg-secondary-container text-on-surface px-5 py-2 rounded-full text-label-md font-bold hover:opacity-80 transition-opacity" style="text-decoration:none">Connect Wallet</a>
+<a href="user_profile.html" class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary-container border border-outline-variant flex items-center justify-center font-bold text-on-primary text-sm hover:border-primary transition-all" style="text-decoration:none">K</a>
+</div>
+</header>
+<!-- Page Content -->
+<div class="px-gutter md:px-12 py-8 max-w-[1200px] mx-auto">
+<!-- Header & Filters -->
+<div class="mb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Intelligence Feed</h2>
+<div class="flex flex-wrap gap-3 overflow-x-auto pb-4 custom-scrollbar">
+<button type="button" class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-all feed-filter-btn">All News</button>
+<button type="button" class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all feed-filter-btn">Regulation</button>
+<button type="button" class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all feed-filter-btn">Market</button>
+<button type="button" class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all feed-filter-btn">Technology</button>
+<button type="button" class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all feed-filter-btn">Education</button>
+<button type="button" class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all feed-filter-btn">High Risk</button>
+</div>
+</div>
+<!-- Featured News (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-section-gap">
+<!-- Major Story Card -->
+<div class="lg:col-span-2 relative group overflow-hidden rounded-2xl h-[400px] glass-panel border border-white/5">
+<div class="absolute inset-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-60" data-alt="A cinematic, high-contrast image of a futuristic server room glowing with ethereal purple and indigo lights. The cables and hardware create intricate geometric patterns, representing the backbone of blockchain technology. The lighting is low-key, emphasizing the sleek, corporate tech aesthetic with soft neon accents and a sharp, digital atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDNMEBU29rxIgTzrjLLGSwDXXmPBjkljXLU8PFu3LXuud9dxwyPwMYxKMHOXK3bZqJFSb80_a3HgtBitqsj6_crn52QNeBxeiZcdggbcz9WTLrJPqgqMJ5adoerpbR32laRxW-dl2sVWAn2HfpbQ7FvEKmIHh7mvxxiNI7XTo8nMjSrvRHXlxMg5eoRVxySdqeilH84NNvFR2XItDoxAcVmTj_QkNTQtPabag6DiDZ1yGghkRe8GRm4riaJSvlZqQx0u0L1lhN8A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+</div>
+<div class="absolute bottom-0 left-0 p-8 w-full">
+<div class="flex gap-3 mb-4">
+<span class="bg-tertiary-container/20 text-tertiary px-3 py-1 rounded-md text-label-sm font-label-sm backdrop-blur-md">Regulation</span>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-high/80 rounded-md backdrop-blur-md">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="text-label-sm font-label-sm text-on-surface">98% Credibility</span>
+</div>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-3 line-clamp-2">New Global Framework for Crypto Custody Receives EU Parliamentary Support</h3>
+<div class="flex items-center gap-4 text-on-surface-variant text-label-md font-label-md">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">verified</span>Reuters Intelligence</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">schedule</span>2 hours ago</span>
+</div>
+</div>
+</div>
+<!-- Secondary Highlight -->
+<div class="glass-panel rounded-2xl p-6 border border-white/5 flex flex-col justify-between hover:border-primary/30 transition-all cursor-pointer">
+<div>
+<span class="bg-error-container/20 text-error px-3 py-1 rounded-md text-label-sm font-label-sm mb-4 inline-block">Market Volatility</span>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3">BTC Reaches Critical Resistance at $68k Amid Spot ETF Outflows</h4>
+<p class="text-on-surface-variant text-body-md line-clamp-3">Analysis of on-chain data suggests a temporary cool-off as short-term holders realize profits following the recent 15% surge.</p>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/30">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Credibility Meter</span>
+<span class="text-label-sm font-label-sm text-secondary">High Confidence</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- News Feed List -->
+<div class="space-y-4">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">data_exploration</span>
+                        Latest Reports
+                    </h3>
+<!-- SEC Approves News Card -->
+<a href="news_detail_sec_etf.html" class="group glass-panel rounded-xl p-5 border border-white/5 flex flex-col md:flex-row gap-6 hover:bg-surface-container transition-all cursor-pointer block" style="text-decoration:none;">
+<div class="w-full md:w-48 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro close-up of a sophisticated electronic microchip illuminated by ethereal cyan and magenta neon lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuZ-PRNBFpUF3f8oVGhmAw19z_C-FPKfNTI04Ll5qNzk5LjrLsG9El02jum4s2he59o98Up6NqS4CZB2_DC38lrJBnfkHBmfqFiEsSON7QYuSB3nhgR5X0Pl1qHlBiRPAqmRFHNgtf9Bqi_fTVgx7HJUmsfvd3C3DeZI4eF9o7yWshEE4V1f4-Ud-7QsmdXPMqFJbtKBlnPe7VOLIhsO0t299HSCvqShMyXSy6GPK-7EwW7g1_8Ltpu_wm1rFvKB135tNCBTJ-qQ"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider" style="color:#c0c1ff;">Regulation</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Reuters</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2 group-hover:text-primary transition-colors">SEC Approves Landmark Bitcoin ETF Amendment</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-4 text-on-surface-variant text-label-sm font-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span>Just now</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">visibility</span>8.4k views</span>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-primary font-label-sm text-label-sm">98 Score</span>
+</div>
+</div>
+</div>
+</a>
+<!-- News Card 1 -->
+<div class="group glass-panel rounded-xl p-5 border border-white/5 flex flex-col md:flex-row gap-6 hover:bg-surface-container transition-all cursor-pointer">
+<div class="w-full md:w-48 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-tech digital representation of a Ethereum logo floating in a decentralized network of nodes and light connections. The palette is dominated by deep blues and purples, with bright neon accents showing data flow. The composition is sleek and modern, evoking a sense of institutional-grade technology and secure financial infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXguRkJyHCWqbiKUtvnrUx2PCXBxlspfFONcZy65rUGcaSkwbFiplU5nfsp-1-l3NXaG6IR_8423bh93eWiiwW9FN1p8GAU9GKhKazNDpinffwxQTJSWWpx_JxNN-akNzoOUhQJJYA0ofy81VC_klpBLBjz2tI50uDQgVCu2yhr4H6hd3zyu-bM9QNEWc8Iqjas9EFc6wkMellhK2q4IR-cyw1nA_ByefhWKmQJgbV6n3unC9mBv9jJEeN2eOURCYUBdJDnSpy7A"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-primary font-label-sm text-label-sm uppercase tracking-wider">Technology</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">Bloomberg Crypto</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2 group-hover:text-primary transition-colors">Ethereum's Next Major Upgrade: What 'Dencun' Means for Gas Fees</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-4 text-on-surface-variant text-label-sm font-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span>45m ago</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">visibility</span>1.2k views</span>
+</div>
+<div class="flex items-center gap-2 bg-tertiary/10 border border-tertiary/20 px-3 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="text-tertiary font-label-sm text-label-sm">94 Score</span>
+</div>
+</div>
+</div>
+</div>
+<!-- News Card 2 -->
+<div class="group glass-panel rounded-xl p-5 border border-white/5 flex flex-col md:flex-row gap-6 hover:bg-surface-container transition-all cursor-pointer">
+<div class="w-full md:w-48 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of physical hardware wallets and cold storage devices resting on a dark slate surface. The lighting is focused, casting long shadows and highlighting the metallic textures. The scene reflects a secure, focused, and professional environment for wealth protection, consistent with the fintech learning brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJbFTCu0A5oB0pSy_U7nnbqjo_edjiE-GiK5ywP3d0E6FEKLAOHOgiJqTkr5vHfxwJwKVEU7gd6s-p-gMhh8DmH0iJVhEs3t2LjdwZU_xJ6miE0jA1fgfnUJT7H3DZ2N3ax3CV3bVJHJf-cprfE-DGPj_WAw9FWaadRPqqLiMs3EeBWBj5W8wEKzDBwpnyXl3d2kTboPJarT4SmpnPvG-qs14m0YSja694pPgJLOJfnFdBI512IacxAD0RO7CjYRO9G02pa7XNUw"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-wider">Education</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">The Block Intelligence</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2 group-hover:text-primary transition-colors">Guide: How to Properly Implement Cold Storage for Large Portfolios</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-4 text-on-surface-variant text-label-sm font-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span>3 hours ago</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">visibility</span>4.8k views</span>
+</div>
+<div class="flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="text-primary font-label-sm text-label-sm">89 Score</span>
+</div>
+</div>
+</div>
+</div>
+<!-- News Card 3 (High Risk) -->
+<div class="group glass-panel rounded-xl p-5 border border-white/5 flex flex-col md:flex-row gap-6 hover:bg-surface-container transition-all cursor-pointer">
+<div class="w-full md:w-48 h-32 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dramatic data visualization showing a sudden red decline on a financial dashboard. The screen is reflected in a glass surface, with high-contrast shadows. The lighting is cool-toned, with sharp red indicators highlighting market distress. It represents the urgency and high-stakes nature of crypto risk management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVLKrpZvu43M5DrSB9A_-ZXOSmLfmgGQhgAoNDi5rJM3KUZ8WplusG8E8lV453mZlj0KRV4iIjJHvoRG0BmARckwQSxGbinHmhoaF_-0f2RNCovXsjSBfcApRSoSixDZ8onJKc-1sPO0PsLQA9hGTg7bPdDhR7ztgBGWwzFRBM-y9hgFMWV_SJZKLkST6cVgA7vUYUiXQOMvEr8xNz22wPswAUufn70al5-df1n31-osDm3IwnlumSQsuRh5ySANmE56X0hfbVkw"/>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-error font-label-sm text-label-sm uppercase tracking-wider">High Risk</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-on-surface-variant text-label-sm font-label-sm">CoinDesk Alert</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface mb-2 group-hover:text-primary transition-colors">New 'Drainer' Smart Contract Exploit Targeting DeFi Protocols Identified</h4>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-4 text-on-surface-variant text-label-sm font-label-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span>5 hours ago</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">priority_high</span>Urgent</span>
+</div>
+<div class="flex items-center gap-2 bg-error/10 border border-error/20 px-3 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+<span class="text-error font-label-sm text-label-sm">62 Score</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-12 flex justify-center">
+<button class="flex items-center gap-2 px-8 py-3 bg-surface-container-high border border-outline-variant rounded-xl text-on-surface font-label-md text-label-md hover:border-primary transition-all">
+                        Load More Intelligence
+                        <span class="material-symbols-outlined text-[20px]">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface/90 backdrop-blur-lg border-t border-outline-variant flex justify-around items-center px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">newspaper</span>
+<span class="text-[10px] font-label-sm">News</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">school</span>
+<span class="text-[10px] font-label-sm">Learn</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-[10px] font-label-sm">Trade</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-sm">Profile</span>
+</button>
+</div>
+<script>
+        // Simple micro-interaction for filter buttons
+        const filterButtons = document.querySelectorAll('.flex-wrap button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('border', 'border-outline-variant', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-primary', 'text-on-primary');
+                btn.classList.remove('border', 'border-outline-variant', 'text-on-surface-variant');
+            });
+        });
+
+        // Hover effect for side nav items
+        const navItems = document.querySelectorAll('aside nav a');
+        navItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                if(!item.classList.contains('text-primary')) {
+                    item.style.transform = 'translateX(4px)';
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+
+<script id="bc-prototype-hotfix-script">
+(function () {
+  const routes = {
+    onboarding: 'onboarding_choose_your_level_2.html',
+    home: 'dashboard_market_overview_2.html',
+    dashboard: 'dashboard_market_overview_2.html',
+    market: 'market_news_analysis.html',
+    news: 'market_news_analysis.html',
+    detail: 'news_detail_analysis_credibility.html',
+    shilling: 'shilling_check_credibility_tool.html',
+    community: 'community_safe_discussions.html',
+    validate: 'validate_entry_post_your_trade_idea.html',
+    education: 'education_learning_path.html',
+    glossary: 'glossary_blockchain_defined_interactive.html',
+    simulation: 'simulation_guided_trading.html',
+    guided: 'guided_simulation_step_by_step_trade.html',
+    checklist: 'pre_trade_checklist_mindful_trading.html',
+    result: 'trade_result_analysis_feedback.html'
+  };
+
+  function pageName() {
+    const parts = location.pathname.split('/').filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 2] : '';
+  }
+
+  function go(route) {
+    const url = routes[route];
+    if (url) window.location.href = url;
+  }
+
+  function norm(text) {
+    return (text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function showToast(message) {
+    let toast = document.querySelector('.bc-click-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'bc-click-toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(window.__bc_toast_timer);
+    window.__bc_toast_timer = window.setTimeout(() => toast.classList.remove('show'), 900);
+  }
+
+  function routeFromText(text, currentPage) {
+    const t = norm(text);
+
+    // Universal sidebar/menu labels
+    if (/\b(home|dashboard|beranda)\b/.test(t)) return 'home';
+    if (/(market news|market|explore|berita|news|analisa lengkap|lihat analisa|wajib dibaca|risiko tinggi)/.test(t)) return 'market';
+    if (/(shilling|cek.*promosi|credibility|kredibilitas|analisis informasi)/.test(t)) return 'shilling';
+    if (/(community|komunitas|forum|diskusikan|tanya komunitas|komunitas pemula)/.test(t)) return 'community';
+    if (/(education|edukasi|belajar|learning path|kamus|glosarium|glossary|materi|pelajari|mulai dari sini)/.test(t)) return 'education';
+    if (/(simulation|simulasi|virtual trading|coba simulasi|mulai simulasi|trading room)/.test(t)) return 'simulation';
+
+    // Onboarding CTA
+    if (/(continue as|mulai belajar|get started|deep dive|master level)/.test(t) && currentPage.includes('onboarding')) return 'home';
+
+    // News/detail routing
+    if (/(baca detail|baca selengkapnya|read more|continue reading|sec|etf|blackrock|coinbase|regulasi|article|artikel)/.test(t)) {
+      if (currentPage.includes('news_detail')) return 'market';
+      return 'detail';
+    }
+    if (/(fakta vs opini|validasi informasi|kenapa berita ini penting)/.test(t)) return 'detail';
+
+    // Community routes
+    if (/(tulis diskusi|pertanyaan baru|validasi rencana entry|post your trade|entry idea|submit idea|kirim untuk validasi)/.test(t)) return 'validate';
+    if (/(beri masukan|lihat validasi|support|resistance|fomo|jawaban terbaik)/.test(t) && currentPage.includes('community')) return 'validate';
+
+    // Education/glossary routes
+    if (/(fomo|stop-loss|stop loss|market cap|candlestick|support|resistance|bullish|bearish|volume|simpan ke daftar belajar|coba di simulasi)/.test(t)) {
+      if (/(coba di simulasi|stop-loss|stop loss|risk|risiko)/.test(t)) return 'simulation';
+      return 'glossary';
+    }
+    if (/(mulai|lanjut ke modul|mini quiz|kuis)/.test(t) && currentPage.includes('education')) return 'glossary';
+
+    // Trading/risk routes
+    if (/(start trading|trade now|lanjutkan|cek risiko|risk calculator|hitung posisi|stop-loss planner|jalankan simulasi|buy|sell|submit|order)/.test(t)) {
+      if (currentPage.includes('pre_trade')) return 'simulation';
+      if (currentPage.includes('guided')) return 'result';
+      if (currentPage.includes('simulation_guided_trading')) return 'result';
+      return 'checklist';
+    }
+    if (/(guided simulation|mode panduan|panduan)/.test(t)) return 'guided';
+    if (/(coba lagi|try again)/.test(t)) return 'simulation';
+
+    return null;
+  }
+
+  function enhanceSidebarLinks() {
+    const anchors = document.querySelectorAll('nav a');
+    anchors.forEach((a) => {
+      const t = norm(a.textContent);
+      let route = null;
+      if (/\b(home|dashboard|beranda)\b/.test(t)) route = 'home';
+      else if (/(market|explore|news|berita)/.test(t)) route = 'market';
+      else if (/shilling/.test(t)) route = 'shilling';
+      else if (/(community|komunitas|forum)/.test(t)) route = 'community';
+      else if (/(education|edukasi|belajar|learn|glosarium)/.test(t)) route = 'education';
+      else if (/(simulation|simulasi|trading)/.test(t)) route = 'simulation';
+      if (route) a.setAttribute('href', routes[route]);
+    });
+  }
+
+  function addGuideButton() {
+    const current = pageName();
+    if (current.includes('onboarding')) return;
+    if (document.getElementById('bc-guide-shortcut')) return;
+    const btn = document.createElement('button');
+    btn.id = 'bc-guide-shortcut';
+    btn.type = 'button';
+    btn.textContent = 'Prototype Map';
+    btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99998;background:#c0c1ff;color:#1000a9;border:0;border-radius:999px;padding:10px 14px;font:700 12px Inter,system-ui;box-shadow:0 10px 30px rgba(0,0,0,.35);';
+    btn.addEventListener('click', function () { window.location.href = 'prototype-map.html'; });
+    document.body.appendChild(btn);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    enhanceSidebarLinks();
+    addGuideButton();
+  });
+
+  document.addEventListener('click', function (event) {
+    const current = pageName();
+    const clickable = event.target.closest('a, button, article, .glass-card, [role="button"]');
+    if (!clickable) return;
+
+    const href = clickable.getAttribute && clickable.getAttribute('href');
+    if (href && href !== '#' && !href.includes('{{DATA:SCREEN')) {
+      return; // allow real anchor navigation
+    }
+
+    const route = routeFromText(clickable.textContent || clickable.getAttribute('aria-label') || '', current);
+    if (route) {
+      event.preventDefault();
+      go(route);
+    } else if (href === '#' || clickable.tagName === 'BUTTON') {
+      if (!clickable.disabled) showToast('Elemen ini belum punya halaman tujuan khusus.');
+    }
+  });
+})();
+</script>
+
+
+
+<script id="bc-final-operability-patch">
+(function () {
+  const ROUTES = {
+    home: 'dashboard_market_overview_2.html',
+    dashboard: 'dashboard_market_overview_2.html',
+    market: 'market_news_analysis.html',
+    news: 'market_news_analysis.html',
+    detail: 'news_detail_analysis_credibility.html',
+    shilling: 'shilling_check_credibility_tool.html',
+    community: 'community_safe_discussions.html',
+    validate: 'validate_entry_post_your_trade_idea.html',
+    newDiscussion: 'new_discussion_create.html',
+    education: 'education_learning_path.html',
+    glossary: 'glossary_blockchain_defined_interactive.html',
+    simulation: 'simulation_guided_trading.html',
+    guided: 'guided_simulation_step_by_step_trade.html',
+    checklist: 'pre_trade_checklist_mindful_trading.html',
+    result: 'trade_result_analysis_feedback.html',
+    notifications: 'notifications_center.html',
+    settings: 'settings_preferences.html',
+    profile: 'user_profile.html',
+    wallet: 'wallet_connect.html'
+  };
+
+  function go(route) {
+    const url = ROUTES[route];
+    if (url) window.location.href = url;
+  }
+
+  function textOf(el) {
+    return (el && (el.innerText || el.textContent || el.getAttribute('aria-label') || '') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function toast(message, type) {
+    let el = document.querySelector('#bc-final-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'bc-final-toast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:14px;background:#1f1f27;color:#e4e1ed;border:1px solid #464554;box-shadow:0 18px 50px rgba(0,0,0,.45);font:700 13px/1.4 Inter,system-ui,sans-serif;opacity:0;transition:opacity .16s ease,transform .16s ease;';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.style.borderColor = type === 'error' ? '#ffb4ab' : '#4edea3';
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(-50%) translateY(-4px)';
+    clearTimeout(window.__bcFinalToastTimer);
+    window.__bcFinalToastTimer = setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-50%)';
+    }, 1900);
+  }
+
+  function findAmountInput() {
+    const inputs = Array.from(document.querySelectorAll('input'));
+    let byPlaceholder = inputs.find(i => (i.getAttribute('placeholder') || '').toLowerCase().includes('0.00') && !String(i.value || '').includes('42350'));
+    if (byPlaceholder) return byPlaceholder;
+    let byLabel = null;
+    document.querySelectorAll('label').forEach(label => {
+      if ((label.textContent || '').toLowerCase().includes('amount')) {
+        const block = label.closest('div');
+        byLabel = block ? block.querySelector('input') : byLabel;
+      }
+    });
+    return byLabel || inputs.find(i => /amount|jumlah/i.test(i.name || i.id || '')) || null;
+  }
+
+  function setAmountByPercent(percentText) {
+    const amount = findAmountInput();
+    if (!amount) return false;
+    const pct = parseInt(percentText, 10) || 0;
+    const sample = {25:'0.0590',50:'0.1181',75:'0.1771',100:'0.2361'}[pct] || '0.01';
+    amount.value = sample;
+    amount.dispatchEvent(new Event('input', {bubbles:true}));
+    amount.classList.remove('border-error');
+    amount.style.borderColor = '#4edea3';
+    toast(`Amount otomatis terisi ${sample} BTC (${pct}%).`);
+    return true;
+  }
+
+  function validateExecuteOrder(btn, event) {
+    const amount = findAmountInput();
+    const value = amount ? parseFloat(String(amount.value || '').replace(',', '.')) : NaN;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    if (!amount || !Number.isFinite(value) || value <= 0) {
+      if (amount) {
+        amount.focus();
+        amount.style.borderColor = '#ffb4ab';
+        amount.style.boxShadow = '0 0 0 3px rgba(255,180,171,.16)';
+      }
+      let error = document.querySelector('#bc-order-error');
+      if (!error && amount) {
+        error = document.createElement('p');
+        error.id = 'bc-order-error';
+        error.style.cssText = 'margin-top:8px;color:#ffb4ab;font:700 12px/1.4 Inter,system-ui,sans-serif;';
+        amount.closest('div').appendChild(error);
+      }
+      if (error) error.textContent = 'Amount wajib diisi lebih dari 0 sebelum Execute Buy Order.';
+      toast('Order belum bisa dieksekusi: Amount masih kosong.', 'error');
+      return false;
+    }
+
+    btn.disabled = true;
+    btn.style.opacity = '.72';
+    btn.innerHTML = '<span style="display:inline-flex;gap:8px;align-items:center;justify-content:center;"><span class="material-symbols-outlined">progress_activity</span> Processing order...</span>';
+    toast('Order valid. Simulasi sedang diproses...');
+    setTimeout(() => go('result'), 850);
+    return true;
+  }
+
+  function enhanceTopNav() {
+    // Make top icons visually clickable and add direct fallback listeners.
+    document.querySelectorAll('button, a, img').forEach(el => {
+      const t = textOf(el);
+      if (/notifications|settings|connect wallet/.test(t) || el.matches('img[alt*="Avatar"], img[alt*="User"]')) {
+        el.style.cursor = 'pointer';
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', enhanceTopNav);
+
+  document.addEventListener('click', function (event) {
+    const target = event.target;
+    const clickable = target.closest('button, a, article, .glass-card, [role="button"], img');
+    if (!clickable) return;
+
+    const t = textOf(clickable);
+    const iconText = textOf(target.closest('.material-symbols-outlined'));
+
+    // Intelligence Feed filter tabs: prevent global navigation.
+    const filterBtn = target.closest('.feed-filter-btn') || (clickable && clickable.closest('.overflow-x-auto.pb-4'));
+    if (filterBtn) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+      const container = filterBtn.closest('.overflow-x-auto.pb-4');
+      if (container) {
+        container.querySelectorAll('button').forEach(b => {
+          b.className = "px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:border-primary hover:text-primary transition-all feed-filter-btn";
+        });
+        filterBtn.className = "px-6 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md transition-all feed-filter-btn";
+      }
+      return;
+    }
+
+    // Top navbar: notification, settings, profile avatar, wallet.
+    if (t.includes('notifications') || iconText.includes('notifications')) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('notifications'); return;
+    }
+    if (t.includes('settings') || iconText.includes('settings')) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('settings'); return;
+    }
+    if (t.includes('connect wallet')) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('wallet'); return;
+    }
+    if (clickable.matches('img[alt*="Avatar"], img[alt*="User"]') || target.closest('div')?.querySelector?.('img[alt*="Avatar"], img[alt*="User"]') === target) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('profile'); return;
+    }
+
+    // Community CTA.
+    if (/new discussion|tulis diskusi baru|pertanyaan baru/.test(t)) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('newDiscussion'); return;
+    }
+
+    // Percent amount shortcuts in trading form.
+    if (/^(25|50|75|100)%$/.test(t)) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); setAmountByPercent(t); return;
+    }
+
+    // Trading execution must validate amount first.
+    if (/execute\s+(buy|sell)\s+order|jalankan order|submit order/i.test(t)) {
+      validateExecuteOrder(clickable, event); return;
+    }
+  }, true);
+})();
+</script>
+<script src="shared-script.js"></script>
+</body></html>

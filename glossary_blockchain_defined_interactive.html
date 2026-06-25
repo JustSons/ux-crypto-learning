@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="shared-styles.css" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .glass-card {
+      background: rgba(31, 31, 39, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 20px -5px rgba(99, 102, 241, 0.1);
+    }
+
+    .glossary-gradient-text {
+      background: linear-gradient(135deg, #c0c1ff 0%, #4edea3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#07006c",
+            "on-primary-container": "#0d0096",
+            "outline": "#908fa0",
+            "on-secondary-fixed": "#000767",
+            "surface-dim": "#13131b",
+            "tertiary-fixed": "#6ffbbe",
+            "on-tertiary-container": "#000703",
+            "surface-container": "#1f1f27",
+            "outline-variant": "#464554",
+            "inverse-surface": "#e4e1ed",
+            "primary-container": "#8083ff",
+            "on-surface": "#e4e1ed",
+            "tertiary": "#4edea3",
+            "on-tertiary-fixed": "#002113",
+            "on-secondary-fixed-variant": "#2f3aa3",
+            "primary": "#c0c1ff",
+            "surface-container-high": "#292932",
+            "primary-fixed": "#e1e0ff",
+            "on-tertiary-fixed-variant": "#005236",
+            "primary-fixed-dim": "#c0c1ff",
+            "on-secondary": "#131e8c",
+            "surface-container-low": "#1b1b23",
+            "secondary-fixed-dim": "#bdc2ff",
+            "on-tertiary": "#003824",
+            "on-background": "#e4e1ed",
+            "on-secondary-container": "#a8afff",
+            "error": "#ffb4ab",
+            "on-error": "#690005",
+            "surface": "#13131b",
+            "secondary-container": "#2f3aa3",
+            "inverse-on-surface": "#303038",
+            "on-primary-fixed-variant": "#2f2ebe",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#00885d",
+            "surface-bright": "#393841",
+            "tertiary-fixed-dim": "#4edea3",
+            "secondary": "#bdc2ff",
+            "surface-container-lowest": "#0d0d15",
+            "on-surface-variant": "#c7c4d7",
+            "inverse-primary": "#494bd6",
+            "surface-container-highest": "#34343d",
+            "secondary-fixed": "#e0e0ff",
+            "background": "#13131b",
+            "surface-variant": "#34343d",
+            "surface-tint": "#c0c1ff",
+            "on-primary": "#1000a9",
+            "error-container": "#93000a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "unit": "4px",
+            "card-padding": "24px",
+            "gutter": "16px",
+            "section-gap": "48px",
+            "container-margin": "24px"
+          },
+          "fontFamily": {
+            "display-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "body-lg": ["Inter"],
+            "mono-data": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "mono-data": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+
+  <style id="bc-prototype-hotfix-style">
+    a[href="#"],
+    button,
+    article,
+    .glass-card,
+    [role="button"] {
+      cursor: pointer;
+    }
+
+    .bc-click-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 99999;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(31, 31, 39, .94);
+      color: #e4e1ed;
+      border: 1px solid rgba(192, 193, 255, .35);
+      font: 600 12px/1.2 Inter, system-ui, sans-serif;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .bc-click-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+  </style>
+
+</head>
+
+<body class="bg-background text-on-surface min-h-screen">
+  <!-- SideNavBar Anchor -->
+  <aside
+    class="hidden md:flex flex-col h-full py-6 space-y-4 z-50 overflow-y-auto fixed left-0 top-0 w-[280px] bg-surface-container border-r border-outline-variant">
+    <div class="px-6 mb-8 shrink-0" style="padding:0 24px; margin-bottom:32px;">
+      <a href="dashboard_market_overview_2.html" class="flex items-center gap-3" style="text-decoration:none; display:flex; align-items:center; gap:0px;">
+        <img src="Crypkan.png" alt="Crypkan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
+        <span class="text-headline-md font-bold text-primary m-0" style="font-size:19px; line-height:26px; font-weight:800; color:#c0c1ff; margin:0 0 0 -14px; white-space:nowrap; letter-spacing:-0.02em;">Crypkan</span>
+      </a>
+    </div>
+    <nav class="flex-1 px-4 space-y-1">
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        href="dashboard_market_overview_2.html"><span
+          class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        href="market_news_analysis.html"><span class="material-symbols-outlined">newspaper</span><span>Market
+          News</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        href="community_safe_discussions.html"><span
+          class="material-symbols-outlined">groups</span><span>Community</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        href="education_learning_path.html"><span
+          class="material-symbols-outlined">school</span><span>Education</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
+        href="simulation_guided_trading.html"><span
+          class="material-symbols-outlined">monitoring</span><span>Simulation</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-primary font-bold bg-primary/10 border-r-4 border-primary"
+        href="glossary_blockchain_defined_interactive.html"><span
+          class="material-symbols-outlined">menu_book</span><span>Glossary</span></a>
+    </nav>
+    <div class="px-6 pt-6 mt-auto pb-6">
+      <a href="prototype-map.html"
+        class="w-full bg-surface-container-high text-on-surface-variant border border-outline-variant py-3 rounded-xl font-bold text-label-sm hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2"
+        style="text-decoration:none"><span class="material-symbols-outlined text-[18px]">map</span>Prototype Map</a>
+    </div>
+  </aside>
+  <!-- Main Content Canvas -->
+  <main class="md:ml-[280px] min-h-screen">
+    <!-- TopNavBar Anchor -->
+    <header
+      class="flex justify-between items-center w-full h-16 px-4 md:px-8 sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+      <div class="flex items-center gap-4">
+        <div class="relative hidden sm:flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]"
+            style="pointer-events:none;z-index:1;top:50%;transform:translateY(-50%)">search</span>
+          <input
+            class="bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-2 text-label-md w-64 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+            placeholder="Search glossary..." type="text" style="padding-left:2.5rem" />
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="notifications_center.html"
+          class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-xl transition-all"
+          title="Notifications" style="text-decoration:none"><span
+            class="material-symbols-outlined">notifications</span></a>
+        <a href="settings_preferences.html"
+          class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-xl transition-all"
+          title="Settings" style="text-decoration:none"><span class="material-symbols-outlined">settings</span></a>
+        <a href="wallet_connect.html"
+          class="hidden lg:block bg-secondary-container text-on-surface px-5 py-2 rounded-full text-label-md font-bold hover:opacity-80 transition-opacity"
+          style="text-decoration:none">Connect Wallet</a>
+        <a href="user_profile.html"
+          class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary-container border border-outline-variant flex items-center justify-center font-bold text-on-primary text-sm hover:border-primary transition-all"
+          style="text-decoration:none">K</a>
+      </div>
+    </header>
+    <!-- Page Content -->
+    <div class="max-w-[1200px] mx-auto px-6 md:px-12 py-12">
+      <!-- Header & Search -->
+      <div class="mb-12 text-center">
+        <h1 class="text-display-lg font-display-lg glossary-gradient-text mb-4">Crypto Dictionary</h1>
+        <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-8">Master the language of crypto. Search and
+          filter through essential technical terms, from beginner basics to advanced trading concepts.</p>
+
+        <div class="relative max-w-xl mx-auto">
+          <span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[24px]"
+            style="top:50%;transform:translateY(-50%);pointer-events:none;z-index:10;">search</span>
+          <input id="glossarySearch"
+            class="w-full bg-surface-container-low border border-outline-variant rounded-full pr-4 py-4 text-body-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
+            style="padding-left: 3.5rem;" placeholder="Search for terms (e.g. Blockchain, RSI, Spread)..." type="text"
+            autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12" id="categoryFilters">
+        <button class="px-6 py-2 rounded-full font-label-md bg-primary text-on-primary transition-all"
+          data-category="all">All Terms</button>
+        <button
+          class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all"
+          data-category="beginner">Beginner</button>
+        <button
+          class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all"
+          data-category="tokenomics">Tokenomics</button>
+        <button
+          class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all"
+          data-category="technical-analysis">Technical Analysis</button>
+        <button
+          class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all"
+          data-category="trading">Trading</button>
+        <button
+          class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all"
+          data-category="culture">Culture</button>
+      </div>
+
+      <!-- Dictionary Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="glossaryGrid">
+        <!-- Beginner -->
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="beginner">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-1 rounded">Beginner</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Blockchain</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this, event)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            A shared, immutable ledger that facilitates the process of recording transactions and tracking assets in a
+            network.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="beginner">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-1 rounded">Beginner</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Cryptocurrency</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this, event)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            A digital or virtual currency secured by cryptography, making it nearly impossible to counterfeit or
+            double-spend.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="beginner">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-1 rounded">Beginner</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Wallet (Hot/Cold)</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this, event)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            A tool to store crypto. Hot wallets are connected to the internet; Cold wallets are offline and much more
+            secure against hacking.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="beginner">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-1 rounded">Beginner</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Seed Phrase</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this, event)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            A master password (usually 12-24 words) that grants full access to a crypto wallet. Anyone with the seed
+            phrase can access the funds.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="beginner">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 px-2 py-1 rounded">Beginner</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Public Key / Private Key</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this, event)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            Public key is your address to receive funds. Private key is your secure password that proves ownership.
+            Never share your private key.
+          </p>
+        </article>
+
+        <!-- Tokenomics -->
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="tokenomics">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-secondary bg-secondary/10 border border-secondary/20 px-2 py-1 rounded">Tokenomics</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Tokenomics</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this, event)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            The study of the economics of a crypto token, including its supply, demand, distribution, utility, and
+            incentives.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="tokenomics">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-secondary bg-secondary/10 border border-secondary/20 px-2 py-1 rounded">Tokenomics</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Inflationary / Deflationary</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            Inflationary tokens increase in supply over time (e.g. mining rewards). Deflationary tokens decrease in
+            supply (e.g. coin burning).
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="tokenomics">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-secondary bg-secondary/10 border border-secondary/20 px-2 py-1 rounded">Tokenomics</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Market Capitalization</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            The total value of a cryptocurrency, calculated by multiplying its current price by its circulating supply.
+          </p>
+        </article>
+
+        <!-- Technical Analysis -->
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="technical-analysis">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-tertiary bg-tertiary/10 border border-tertiary/20 px-2 py-1 rounded">Technical
+                Analysis</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Candlestick</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            A chart type that shows the high, low, open, and close prices of an asset for a specific time period.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="technical-analysis">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-tertiary bg-tertiary/10 border border-tertiary/20 px-2 py-1 rounded">Technical
+                Analysis</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Support & Resistance</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            Support is a price level where a downtrend tends to pause due to buying interest. Resistance is where an
+            uptrend pauses due to selling interest.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="technical-analysis">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-tertiary bg-tertiary/10 border border-tertiary/20 px-2 py-1 rounded">Technical
+                Analysis</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">RSI</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            Relative Strength Index. A momentum indicator used to measure the speed and magnitude of recent price
+            changes to evaluate overbought or oversold conditions.
+          </p>
+        </article>
+
+        <!-- Trading -->
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="trading">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-error bg-error/10 border border-error/20 px-2 py-1 rounded">Trading</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Leverage</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            Using borrowed capital from an exchange to increase the potential return of an investment. It heavily
+            increases risk.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="trading">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-error bg-error/10 border border-error/20 px-2 py-1 rounded">Trading</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Stop-Loss</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            An order placed with an exchange to automatically sell an asset once it reaches a certain price, used to
+            limit potential losses.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="trading">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-error bg-error/10 border border-error/20 px-2 py-1 rounded">Trading</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">Liquidation</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            The forced closing of a trader's position by the exchange when their margin balance falls below the required
+            maintenance level.
+          </p>
+        </article>
+
+        <!-- Culture -->
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="culture">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-outline bg-outline/10 border border-outline/20 px-2 py-1 rounded">Culture</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">FOMO</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            "Fear Of Missing Out". The anxiety that an exciting market movement is happening, leading to impulsive and
+            emotional buying.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="culture">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-outline bg-outline/10 border border-outline/20 px-2 py-1 rounded">Culture</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">FUD</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            "Fear, Uncertainty, Doubt". A strategy to influence market perception by disseminating negative, dubious, or
+            false information.
+          </p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl flex flex-col glossary-card" data-category="culture">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <span
+                class="text-[10px] font-bold uppercase tracking-wider text-outline bg-outline/10 border border-outline/20 px-2 py-1 rounded">Culture</span>
+              <h3 class="text-headline-md font-bold text-on-surface mt-2 term-title">HODL</h3>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary transition-colors save-btn p-1"
+              onclick="toggleSaveTerm(this)" title="Save to Notes">
+              <span class="material-symbols-outlined">bookmark_add</span>
+            </button>
+          </div>
+          <p class="text-body-md text-on-surface-variant leading-relaxed flex-1 term-desc">
+            A slang term for holding a cryptocurrency rather than selling it, regardless of market volatility.
+            Originally a typo for "hold" on a forum.
+          </p>
+        </article>
+      </div>
+
+      <!-- No Results State -->
+      <div id="noResults" class="hidden text-center py-12">
+        <span class="material-symbols-outlined text-outline text-[64px] mb-4">search_off</span>
+        <h3 class="text-headline-md font-bold text-on-surface mb-2">No terms found</h3>
+        <p class="text-body-md text-on-surface-variant">We couldn't find any terms matching your search.</p>
+      </div>
+    </div>
+  </main>
+  <!-- Mobile Navigation Bar -->
+  <nav
+    class="md:hidden fixed bottom-0 left-0 w-full bg-surface/90 backdrop-blur-lg border-t border-outline-variant flex justify-around py-3 px-2 z-50">
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+      <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+      <span class="text-[10px] font-label-sm">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+      <span class="material-symbols-outlined" data-icon="school">school</span>
+      <span class="text-[10px] font-label-sm">Education</span>
+    </a>
+    <a class="flex flex-col items-center gap-1 text-primary" href="#">
+      <span class="material-symbols-outlined" data-icon="menu_book"
+        style="font-variation-settings: 'FILL' 1;">menu_book</span>
+      <span class="text-[10px] font-label-sm font-bold">Glossary</span>
+    </a>
+    <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+      <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+      <span class="text-[10px] font-label-sm">Profile</span>
+    </button>
+  </nav>
+  <script>
+    // Search and Filter Logic
+    const searchInput = document.getElementById('glossarySearch');
+    const filterBtns = document.querySelectorAll('#categoryFilters button');
+    const cards = document.querySelectorAll('.glossary-card');
+    const noResults = document.getElementById('noResults');
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    function updateDictionary() {
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const title = card.querySelector('.term-title').innerText.toLowerCase();
+        const desc = card.querySelector('.term-desc').innerText.toLowerCase();
+        const category = card.getAttribute('data-category');
+
+        const matchesSearch = title.includes(searchQuery) || desc.includes(searchQuery);
+        const matchesCategory = currentCategory === 'all' || category === currentCategory;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+      }
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase();
+      updateDictionary();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Update active button styles
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('border', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('border', 'border-outline-variant', 'text-on-surface-variant');
+
+        currentCategory = btn.getAttribute('data-category');
+        updateDictionary();
+      });
+    });
+
+    // Save Term toggle
+    function toggleSaveTerm(btn, e) {
+      if (e) e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isSaved = btn.getAttribute('data-saved') === 'true';
+
+      if (isSaved) {
+        btn.setAttribute('data-saved', 'false');
+        btn.classList.remove('text-primary', 'bg-primary/10', 'rounded-full');
+        icon.innerHTML = 'bookmark_add';
+      } else {
+        btn.setAttribute('data-saved', 'true');
+        btn.classList.add('text-primary', 'bg-primary/10', 'rounded-full');
+        icon.innerHTML = 'bookmark_added';
+        // Add a tiny micro-animation
+        icon.style.transform = 'scale(1.2)';
+        setTimeout(() => icon.style.transform = 'scale(1)', 150);
+      }
+    }
+
+    // Micro-interaction for hover effects on glass cards
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+  </script>
+
+  <script id="bc-prototype-hotfix-script">
+    (function () {
+      const routes = {
+        onboarding: 'onboarding_choose_your_level_2.html',
+        home: 'dashboard_market_overview_2.html',
+        dashboard: 'dashboard_market_overview_2.html',
+        market: 'market_news_analysis.html',
+        news: 'market_news_analysis.html',
+        detail: 'news_detail_analysis_credibility.html',
+        shilling: 'shilling_check_credibility_tool.html',
+        community: 'community_safe_discussions.html',
+        validate: 'validate_entry_post_your_trade_idea.html',
+        education: 'education_learning_path.html',
+        glossary: 'glossary_blockchain_defined_interactive.html',
+        simulation: 'simulation_guided_trading.html',
+        guided: 'guided_simulation_step_by_step_trade.html',
+        checklist: 'pre_trade_checklist_mindful_trading.html',
+        result: 'trade_result_analysis_feedback.html'
+      };
+
+      function pageName() {
+        const parts = location.pathname.split('/').filter(Boolean);
+        return parts.length >= 2 ? parts[parts.length - 2] : '';
+      }
+
+      function go(route) {
+        const url = routes[route];
+        if (url) window.location.href = url;
+      }
+
+      function norm(text) {
+        return (text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      }
+
+      function showToast(message) {
+        let toast = document.querySelector('.bc-click-toast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.className = 'bc-click-toast';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(window.__bc_toast_timer);
+        window.__bc_toast_timer = window.setTimeout(() => toast.classList.remove('show'), 900);
+      }
+
+      function routeFromText(text, currentPage) {
+        const t = norm(text);
+
+        // Universal sidebar/menu labels
+        if (/\b(home|dashboard|beranda)\b/.test(t)) return 'home';
+        if (/(market news|market|explore|berita|news|analisa lengkap|lihat analisa|wajib dibaca|risiko tinggi)/.test(t)) return 'market';
+        if (/(shilling|cek.*promosi|credibility|kredibilitas|analisis informasi)/.test(t)) return 'shilling';
+        if (/(community|komunitas|forum|diskusikan|tanya komunitas|komunitas pemula)/.test(t)) return 'community';
+        if (/(education|edukasi|belajar|learning path|kamus|glosarium|glossary|materi|pelajari|mulai dari sini)/.test(t)) return 'education';
+        if (/(simulation|simulasi|virtual trading|coba simulasi|mulai simulasi|trading room)/.test(t)) return 'simulation';
+
+        // Onboarding CTA
+        if (/(continue as|mulai belajar|get started|deep dive|master level)/.test(t) && currentPage.includes('onboarding')) return 'home';
+
+        // News/detail routing
+        if (/(baca detail|baca selengkapnya|read more|continue reading|sec|etf|blackrock|coinbase|regulasi|article|artikel)/.test(t)) {
+          if (currentPage.includes('news_detail')) return 'market';
+          return 'detail';
+        }
+        if (/(fakta vs opini|validasi informasi|kenapa berita ini penting)/.test(t)) return 'detail';
+
+        // Community routes
+        if (/(tulis diskusi|pertanyaan baru|validasi rencana entry|post your trade|entry idea|submit idea|kirim untuk validasi)/.test(t)) return 'validate';
+        if (/(beri masukan|lihat validasi|support|resistance|fomo|jawaban terbaik)/.test(t) && currentPage.includes('community')) return 'validate';
+
+        // Education/glossary routes
+        if (/(fomo|stop-loss|stop loss|market cap|candlestick|support|resistance|bullish|bearish|volume|simpan ke daftar belajar|coba di simulasi)/.test(t)) {
+          if (/(coba di simulasi|stop-loss|stop loss|risk|risiko)/.test(t)) return 'simulation';
+          return 'glossary';
+        }
+        if (/(mulai|lanjut ke modul|mini quiz|kuis)/.test(t) && currentPage.includes('education')) return 'glossary';
+
+        // Trading/risk routes
+        if (/(start trading|trade now|lanjutkan|cek risiko|risk calculator|hitung posisi|stop-loss planner|jalankan simulasi|buy|sell|submit|order)/.test(t)) {
+          if (currentPage.includes('pre_trade')) return 'simulation';
+          if (currentPage.includes('guided')) return 'result';
+          if (currentPage.includes('simulation_guided_trading')) return 'result';
+          return 'checklist';
+        }
+        if (/(guided simulation|mode panduan|panduan)/.test(t)) return 'guided';
+        if (/(coba lagi|try again)/.test(t)) return 'simulation';
+
+        return null;
+      }
+
+      function enhanceSidebarLinks() {
+        const anchors = document.querySelectorAll('a');
+        anchors.forEach((a) => {
+          const t = norm(a.textContent);
+          let route = null;
+          if (/\b(home|dashboard|beranda)\b/.test(t)) route = 'home';
+          else if (/(market|explore|news|berita)/.test(t)) route = 'market';
+          else if (/shilling/.test(t)) route = 'shilling';
+          else if (/(community|komunitas|forum)/.test(t)) route = 'community';
+          else if (/(education|edukasi|belajar|learn|glosarium)/.test(t)) route = 'education';
+          else if (/(simulation|simulasi|trading)/.test(t)) route = 'simulation';
+          if (route) a.setAttribute('href', routes[route]);
+        });
+      }
+
+      function addGuideButton() {
+        const current = pageName();
+        if (current.includes('onboarding')) return;
+        if (document.getElementById('bc-guide-shortcut')) return;
+        const btn = document.createElement('button');
+        btn.id = 'bc-guide-shortcut';
+        btn.type = 'button';
+        btn.textContent = 'Prototype Map';
+        btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99998;background:#c0c1ff;color:#1000a9;border:0;border-radius:999px;padding:10px 14px;font:700 12px Inter,system-ui;box-shadow:0 10px 30px rgba(0,0,0,.35);';
+        btn.addEventListener('click', function () { window.location.href = 'prototype-map.html'; });
+        document.body.appendChild(btn);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        enhanceSidebarLinks();
+        addGuideButton();
+      });
+
+      document.addEventListener('click', function (event) {
+        const current = pageName();
+        const clickable = event.target.closest('a, button, article, .glass-card, [role="button"]');
+        if (!clickable) return;
+
+        const href = clickable.getAttribute && clickable.getAttribute('href');
+        if (href && href !== '#' && !href.includes('{{DATA:SCREEN')) {
+          return; // allow real anchor navigation
+        }
+
+        const route = routeFromText(clickable.textContent || clickable.getAttribute('aria-label') || '', current);
+        if (route) {
+          event.preventDefault();
+          go(route);
+        } else if (href === '#' || clickable.tagName === 'BUTTON') {
+          if (!clickable.disabled) showToast('Elemen ini belum punya halaman tujuan khusus.');
+        }
+      });
+    })();
+  </script>
+
+
+
+  <script id="bc-final-operability-patch">
+    (function () {
+      const ROUTES = {
+        home: 'dashboard_market_overview_2.html',
+        dashboard: 'dashboard_market_overview_2.html',
+        market: 'market_news_analysis.html',
+        news: 'market_news_analysis.html',
+        detail: 'news_detail_analysis_credibility.html',
+        shilling: 'shilling_check_credibility_tool.html',
+        community: 'community_safe_discussions.html',
+        validate: 'validate_entry_post_your_trade_idea.html',
+        newDiscussion: 'new_discussion_create.html',
+        education: 'education_learning_path.html',
+        glossary: 'glossary_blockchain_defined_interactive.html',
+        simulation: 'simulation_guided_trading.html',
+        guided: 'guided_simulation_step_by_step_trade.html',
+        checklist: 'pre_trade_checklist_mindful_trading.html',
+        result: 'trade_result_analysis_feedback.html',
+        notifications: 'notifications_center.html',
+        settings: 'settings_preferences.html',
+        profile: 'user_profile.html',
+        wallet: 'wallet_connect.html'
+      };
+
+      function go(route) {
+        const url = ROUTES[route];
+        if (url) window.location.href = url;
+      }
+
+      function textOf(el) {
+        return (el && (el.innerText || el.textContent || el.getAttribute('aria-label') || '') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+      }
+
+      function toast(message, type) {
+        let el = document.querySelector('#bc-final-toast');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'bc-final-toast';
+          el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:14px;background:#1f1f27;color:#e4e1ed;border:1px solid #464554;box-shadow:0 18px 50px rgba(0,0,0,.45);font:700 13px/1.4 Inter,system-ui,sans-serif;opacity:0;transition:opacity .16s ease,transform .16s ease;';
+          document.body.appendChild(el);
+        }
+        el.textContent = message;
+        el.style.borderColor = type === 'error' ? '#ffb4ab' : '#4edea3';
+        el.style.opacity = '1';
+        el.style.transform = 'translateX(-50%) translateY(-4px)';
+        clearTimeout(window.__bcFinalToastTimer);
+        window.__bcFinalToastTimer = setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(-50%)';
+        }, 1900);
+      }
+
+      function findAmountInput() {
+        const inputs = Array.from(document.querySelectorAll('input'));
+        let byPlaceholder = inputs.find(i => (i.getAttribute('placeholder') || '').toLowerCase().includes('0.00') && !String(i.value || '').includes('42350'));
+        if (byPlaceholder) return byPlaceholder;
+        let byLabel = null;
+        document.querySelectorAll('label').forEach(label => {
+          if ((label.textContent || '').toLowerCase().includes('amount')) {
+            const block = label.closest('div');
+            byLabel = block ? block.querySelector('input') : byLabel;
+          }
+        });
+        return byLabel || inputs.find(i => /amount|jumlah/i.test(i.name || i.id || '')) || null;
+      }
+
+      function setAmountByPercent(percentText) {
+        const amount = findAmountInput();
+        if (!amount) return false;
+        const pct = parseInt(percentText, 10) || 0;
+        const sample = { 25: '0.0590', 50: '0.1181', 75: '0.1771', 100: '0.2361' }[pct] || '0.01';
+        amount.value = sample;
+        amount.dispatchEvent(new Event('input', { bubbles: true }));
+        amount.classList.remove('border-error');
+        amount.style.borderColor = '#4edea3';
+        toast(`Amount otomatis terisi ${sample} BTC (${pct}%).`);
+        return true;
+      }
+
+      function validateExecuteOrder(btn, event) {
+        const amount = findAmountInput();
+        const value = amount ? parseFloat(String(amount.value || '').replace(',', '.')) : NaN;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        if (!amount || !Number.isFinite(value) || value <= 0) {
+          if (amount) {
+            amount.focus();
+            amount.style.borderColor = '#ffb4ab';
+            amount.style.boxShadow = '0 0 0 3px rgba(255,180,171,.16)';
+          }
+          let error = document.querySelector('#bc-order-error');
+          if (!error && amount) {
+            error = document.createElement('p');
+            error.id = 'bc-order-error';
+            error.style.cssText = 'margin-top:8px;color:#ffb4ab;font:700 12px/1.4 Inter,system-ui,sans-serif;';
+            amount.closest('div').appendChild(error);
+          }
+          if (error) error.textContent = 'Amount wajib diisi lebih dari 0 sebelum Execute Buy Order.';
+          toast('Order belum bisa dieksekusi: Amount masih kosong.', 'error');
+          return false;
+        }
+
+        btn.disabled = true;
+        btn.style.opacity = '.72';
+        btn.innerHTML = '<span style="display:inline-flex;gap:8px;align-items:center;justify-content:center;"><span class="material-symbols-outlined">progress_activity</span> Processing order...</span>';
+        toast('Order valid. Simulasi sedang diproses...');
+        setTimeout(() => go('result'), 850);
+        return true;
+      }
+
+      function enhanceTopNav() {
+        // Make top icons visually clickable and add direct fallback listeners.
+        document.querySelectorAll('button, a, img').forEach(el => {
+          const t = textOf(el);
+          if (/notifications|settings|connect wallet/.test(t) || el.matches('img[alt*="Avatar"], img[alt*="User"]')) {
+            el.style.cursor = 'pointer';
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', enhanceTopNav);
+
+      document.addEventListener('click', function (event) {
+        const target = event.target;
+        const clickable = target.closest('button, a, article, .glass-card, [role="button"], img');
+        if (!clickable) return;
+
+        const t = textOf(clickable);
+        const iconText = textOf(target.closest('.material-symbols-outlined'));
+
+        // Top navbar: notification, settings, profile avatar, wallet.
+        if (t.includes('notifications') || iconText.includes('notifications')) {
+          event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('notifications'); return;
+        }
+        if (t.includes('settings') || iconText.includes('settings')) {
+          event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('settings'); return;
+        }
+        if (t.includes('connect wallet')) {
+          event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('wallet'); return;
+        }
+        if (clickable.matches('img[alt*="Avatar"], img[alt*="User"]') || target.closest('div')?.querySelector?.('img[alt*="Avatar"], img[alt*="User"]') === target) {
+          event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('profile'); return;
+        }
+
+        // Community CTA.
+        if (/new discussion|tulis diskusi baru|pertanyaan baru/.test(t)) {
+          event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('newDiscussion'); return;
+        }
+
+        // Percent amount shortcuts in trading form.
+        if (/^(25|50|75|100)%$/.test(t)) {
+          event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); setAmountByPercent(t); return;
+        }
+
+        // Trading execution must validate amount first.
+        if (/execute\s+(buy|sell)\s+order|jalankan order|submit order/i.test(t)) {
+          validateExecuteOrder(clickable, event); return;
+        }
+      }, true);
+    })();
+  </script>
+  <script src="shared-script.js"></script>
+</body>
+
+</html>

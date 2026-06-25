@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Intermediate Path | Crypkan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared-styles.css"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-fixed": "#07006c","on-primary-container": "#0d0096","outline": "#908fa0","on-secondary-fixed": "#000767","surface-dim": "#13131b","tertiary-fixed": "#6ffbbe","on-tertiary-container": "#000703","surface-container": "#1f1f27","outline-variant": "#464554","inverse-surface": "#e4e1ed","primary-container": "#8083ff","on-surface": "#e4e1ed","tertiary": "#4edea3","on-tertiary-fixed": "#002113","on-secondary-fixed-variant": "#2f3aa3","primary": "#c0c1ff","surface-container-high": "#292932","primary-fixed": "#e1e0ff","on-tertiary-fixed-variant": "#005236","primary-fixed-dim": "#c0c1ff","on-secondary": "#131e8c","surface-container-low": "#1b1b23","secondary-fixed-dim": "#bdc2ff","on-tertiary": "#003824","on-background": "#e4e1ed","on-secondary-container": "#a8afff","error": "#ffb4ab","on-error": "#690005","surface": "#13131b","secondary-container": "#2f3aa3","inverse-on-surface": "#303038","on-primary-fixed-variant": "#2f2ebe","on-error-container": "#ffdad6","tertiary-container": "#00885d","surface-bright": "#393841","tertiary-fixed-dim": "#4edea3","secondary": "#bdc2ff","surface-container-lowest": "#0d0d15","on-surface-variant": "#c7c4d7","inverse-primary": "#494bd6","surface-container-highest": "#34343d","secondary-fixed": "#e0e0ff","background": "#13131b","surface-variant": "#34343d","surface-tint": "#c0c1ff","on-primary": "#1000a9","error-container": "#93000a"
+        },
+        "fontFamily": { "display-lg": ["Inter"], "label-sm": ["Inter"], "headline-md": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "mono-data": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #13131b; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glass-card { background: rgba(30,41,59,0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+  .glass-card:hover { border-color: rgba(255,255,255,0.15); box-shadow: 0 0 20px rgba(99,102,241,0.1); }
+  .learning-path-line { background: linear-gradient(90deg, #2f3aa3 0%, #6366F1 50%, #4edea3 100%); }
+  .module-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .module-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(192,193,255,0.12); }
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col h-full py-6 space-y-4 z-50 overflow-y-auto fixed left-0 top-0 w-[280px] bg-surface-container border-r border-outline-variant">
+  <div class="px-6 mb-8">
+    <a href="dashboard_market_overview_2.html" class="flex items-center gap-3" style="text-decoration:none">
+      <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary">currency_bitcoin</span></div>
+      <div><p class="text-headline-md font-bold text-primary m-0">Crypkan</p><p class="text-label-sm text-on-surface-variant m-0">Calm crypto learning</p></div>
+    </a>
+  </div>
+  <nav class="flex-1 px-4 space-y-1">
+    <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="dashboard_market_overview_2.html"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+    <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="market_news_analysis.html"><span class="material-symbols-outlined">newspaper</span><span>Market News</span></a>
+    <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="community_safe_discussions.html"><span class="material-symbols-outlined">groups</span><span>Community</span></a>
+    <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-primary font-bold bg-primary/10 border-r-4 border-primary" href="education_learning_path.html"><span class="material-symbols-outlined">school</span><span>Education</span></a>
+    <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="simulation_guided_trading.html"><span class="material-symbols-outlined">monitoring</span><span>Simulation</span></a>
+    <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="glossary_blockchain_defined_interactive.html"><span class="material-symbols-outlined">menu_book</span><span>Glossary</span></a>
+  </nav>
+  <div class="px-6 pt-6 mt-auto pb-6">
+    <a href="prototype-map.html" class="w-full bg-surface-container-high text-on-surface-variant border border-outline-variant py-3 rounded-xl font-bold text-label-sm hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2" style="text-decoration:none"><span class="material-symbols-outlined text-[18px]">map</span>Prototype Map</a>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="flex-1 flex flex-col md:ml-[280px]">
+  <!-- Top Nav -->
+  <header class="flex justify-between items-center w-full h-16 px-4 md:px-8 sticky top-0 z-40 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+    <div class="flex items-center gap-4">
+      <div class="relative hidden sm:flex items-center">
+        <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]" style="pointer-events:none;z-index:1;top:50%;transform:translateY(-50%)">search</span>
+        <input class="bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-2 text-label-md w-64 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all" placeholder="Search education..." type="text" style="padding-left:2.5rem"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="notifications_center.html" class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-xl transition-all" style="text-decoration:none"><span class="material-symbols-outlined">notifications</span></a>
+      <a href="settings_preferences.html" class="p-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-xl transition-all" style="text-decoration:none"><span class="material-symbols-outlined">settings</span></a>
+      <a href="wallet_connect.html" class="hidden lg:block bg-secondary-container text-on-surface px-5 py-2 rounded-full text-label-md font-bold hover:opacity-80 transition-opacity" style="text-decoration:none">Connect Wallet</a>
+      <a href="user_profile.html" class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary-container border border-outline-variant flex items-center justify-center font-bold text-on-primary text-sm hover:border-primary transition-all" style="text-decoration:none">K</a>
+    </div>
+  </header>
+
+  <div class="flex-1 p-8 max-w-[1400px] w-full mx-auto">
+
+    <!-- Header — same style as education_beginner.html -->
+    <header class="mb-10">
+      <div class="flex items-center gap-3 mb-2">
+        <a href="education_learning_path.html" class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-label-sm" style="text-decoration:none">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span> Education
+        </a>
+        <span class="text-on-surface-variant">/</span>
+        <span class="text-label-sm text-primary font-bold">Intermediate Path</span>
+      </div>
+      <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+        <div>
+          <h1 class="text-display-lg font-display-lg text-on-surface mb-2" style="font-size:36px;font-weight:800;">Intermediate Path</h1>
+          <p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">Analisis teknikal, tokenomics, dan strategi trading berbasis data. Kamu sedang dalam jalur yang benar! 📈</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <p class="text-label-sm text-on-surface-variant uppercase tracking-wider">Progress</p>
+            <p class="text-headline-md font-bold text-primary">4/10 Modul</p>
+          </div>
+          <div class="w-16 h-16 relative flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 64 64">
+              <circle class="text-outline-variant" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+              <circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor"
+                stroke-dasharray="175.9"
+                stroke-dashoffset="123"
+                stroke-width="4"></circle>
+            </svg>
+            <span class="text-label-sm font-bold text-primary relative z-10">40%</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Path Switcher Row -->
+    <div class="relative py-8 px-6 glass-card rounded-2xl overflow-hidden mb-10">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full"></div>
+      <div class="absolute top-1/2 left-0 w-full h-1 learning-path-line -translate-y-1/2 opacity-15"></div>
+      <div class="relative flex justify-between items-center z-10">
+        <!-- Beginner — Completed -->
+        <a href="education_beginner.html" class="flex flex-col items-center group" style="text-decoration:none;">
+          <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center mb-3 ring-8 ring-primary/10 transition-transform group-hover:scale-110">
+            <span class="material-symbols-outlined">check</span>
+          </div>
+          <span class="text-label-md text-on-surface">Beginner</span>
+          <span class="text-label-sm text-tertiary">Completed</span>
+        </a>
+        <!-- Intermediate — ACTIVE -->
+        <div class="flex flex-col items-center">
+          <div class="w-14 h-14 rounded-full border-4 flex items-center justify-center mb-3 shadow-[0_0_20px_rgba(99,102,241,0.35)]" style="background:rgba(47,58,163,0.3);border-color:#c0c1ff;">
+            <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">school</span>
+          </div>
+          <span class="text-label-md font-bold text-primary">Intermediate</span>
+          <span class="text-label-sm text-on-surface-variant">4/10 Modules</span>
+        </div>
+        <!-- Advanced — Locked -->
+        <div class="flex flex-col items-center opacity-50">
+          <div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant flex items-center justify-center mb-3">
+            <span class="material-symbols-outlined">lock</span>
+          </div>
+          <span class="text-label-md text-on-surface-variant">Advanced</span>
+          <span class="text-label-sm">Locked</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- In Progress Banner -->
+    <div class="rounded-2xl p-5 mb-8 flex items-center gap-4" style="background:linear-gradient(135deg,rgba(192,193,255,0.08),rgba(47,58,163,0.12));border:1px solid rgba(192,193,255,0.2);">
+      <span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings:'FILL' 1;">trending_up</span>
+      <div class="flex-1">
+        <p class="font-bold text-primary" style="margin:0 0 4px;">Sedang Berjalan — Intermediate Path</p>
+        <p class="text-on-surface-variant text-label-sm" style="margin:0;">Lanjutkan Reading Charts dan pelajari Tokenomics untuk naik ke level Advanced.</p>
+      </div>
+      <a href="education_lesson_reading_charts.html" class="shrink-0 px-5 py-2 rounded-full font-bold text-on-primary text-label-sm" style="background:#c0c1ff;text-decoration:none;white-space:nowrap;">Lanjutkan →</a>
+    </div>
+
+    <!-- Section title -->
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-headline-md font-headline-md">Modul Intermediate</h2>
+      <span class="text-label-sm text-on-surface-variant">2 modul aktif</span>
+    </div>
+
+    <!-- Module Grid -->
+    <div class="grid grid-cols-12 gap-6">
+
+      <!-- Module 1: Reading Charts -->
+      <a href="education_lesson_reading_charts.html" class="module-card col-span-12 md:col-span-6 lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col group cursor-pointer" style="text-decoration:none;color:inherit;">
+        <div class="h-44 rounded-xl overflow-hidden mb-5 relative">
+          <img alt="Reading Charts" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqs-W5TQ4FlhyESJnredZcoCSnPeO9Rxp_Er5q3eAe_Z0tEQhWdjk21mtafax_7Qf3hhoMapcBlYZMzmwk1zzYgxBwLsmIA_RPY62T82LTMb0pD2fQ9zX_TQotN4cUF3lIiUZkI9M_HWC7K017zQ9xoIt880NlboxJnGI8buWzfZE2H0NZ4MPfgXaY88-FtIeJ1Qu-MPehNi_MCrdW63BWKyHylw5FmD7O8L320U9SIFrjrL6oPMm-fAd2NP3PFzqG3mdRv-R3HA"/>
+          <div class="absolute top-3 left-3 px-3 py-1 bg-primary/20 backdrop-blur-md rounded-full border border-primary/30">
+            <span class="text-label-sm font-bold text-primary">Intermediate</span>
+          </div>
+          <!-- In-progress badge -->
+          <div class="absolute top-3 right-3 px-2 py-1 rounded-full text-[10px] font-bold" style="background:rgba(192,193,255,0.2);color:#c0c1ff;border:1px solid rgba(192,193,255,0.3);">▶ Sedang</div>
+          <div class="absolute bottom-0 left-0 right-0 px-4 py-2" style="background:linear-gradient(transparent,rgba(0,0,0,0.5));">
+            <span class="text-label-sm" style="color:rgba(255,255,255,0.8);">8 Lessons · 65 Min</span>
+          </div>
+        </div>
+        <h4 class="text-headline-md font-headline-md text-on-surface mb-2">Reading Charts</h4>
+        <p class="text-body-md text-on-surface-variant mb-5 line-clamp-2">Kuasai analisis teknikal, pola candlestick, support & resistance, dan indikator pasar.</p>
+        <div class="mt-auto">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-label-sm text-on-surface-variant">Progress</span>
+            <span class="text-label-sm font-bold text-primary">45%</span>
+          </div>
+          <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width:45%"></div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Module 2: Tokenomics -->
+      <a href="education_lesson_tokenomics.html" class="module-card col-span-12 md:col-span-6 lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col group cursor-pointer" style="text-decoration:none;color:inherit;">
+        <div class="h-44 rounded-xl overflow-hidden mb-5 relative" style="background:linear-gradient(135deg,#1a0d2e 0%,#2d1b69 50%,#1a0d3e 100%);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary" style="font-size:72px;opacity:0.3;font-variation-settings:'FILL' 1;">token</span>
+          </div>
+          <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 40%,rgba(192,193,255,0.1) 0%,transparent 60%)"></div>
+          <div class="absolute top-3 left-3 px-3 py-1 bg-primary/20 backdrop-blur-md rounded-full border border-primary/30">
+            <span class="text-label-sm font-bold text-primary">Intermediate</span>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 px-4 py-2" style="background:linear-gradient(transparent,rgba(0,0,0,0.5));">
+            <span class="text-label-sm" style="color:rgba(255,255,255,0.8);">4 Lessons · 35 Min</span>
+          </div>
+        </div>
+        <h4 class="text-headline-md font-headline-md text-on-surface mb-2">Tokenomics</h4>
+        <p class="text-body-md text-on-surface-variant mb-5 line-clamp-2">Supply, demand & utility — bagaimana model ekonomi token menentukan nilai proyek kripto.</p>
+        <div class="mt-auto">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-label-sm text-on-surface-variant">Progress</span>
+            <span class="text-label-sm font-bold text-on-surface-variant">0%</span>
+          </div>
+          <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width:0%"></div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Glossary side card -->
+      <div class="col-span-12 md:col-span-12 lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="p-2 bg-secondary-container rounded-lg text-primary"><span class="material-symbols-outlined">menu_book</span></div>
+          <h4 class="text-headline-md font-headline-md text-on-surface">Glossary — Istilah Intermediate</h4>
+        </div>
+        <div class="space-y-3 mb-6">
+          <div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><p class="text-label-md font-bold text-primary mb-1">Candlestick</p><p class="text-label-sm text-on-surface-variant">Grafik yang menampilkan harga buka, tutup, tertinggi, terendah dalam periode tertentu.</p></div>
+          <div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><p class="text-label-md font-bold text-primary mb-1">Support & Resistance</p><p class="text-label-sm text-on-surface-variant">Level harga kunci tempat pasar cenderung berbalik arah.</p></div>
+          <div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><p class="text-label-md font-bold text-primary mb-1">Market Cap</p><p class="text-label-sm text-on-surface-variant">Total nilai aset: Harga × Circulating Supply.</p></div>
+          <div class="p-3 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><p class="text-label-md font-bold text-primary mb-1">Token Burn</p><p class="text-label-sm text-on-surface-variant">Mekanisme mengurangi supply token secara permanen.</p></div>
+        </div>
+        <a href="glossary_blockchain_defined_interactive.html" class="mt-auto w-full py-2.5 border border-outline-variant text-label-md rounded-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-all flex items-center justify-center gap-2" style="text-decoration:none;color:inherit;">
+          Lihat Semua Istilah <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- CTA row -->
+      <div class="col-span-12 mt-2 bg-primary-container/20 rounded-2xl p-6 flex flex-col sm:flex-row justify-between items-center gap-4 border border-primary/20">
+        <div>
+          <h5 class="text-headline-md font-headline-md text-primary mb-1">Need Help?</h5>
+          <p class="text-body-md font-body-md text-on-surface-variant">Join our weekly live session setiap Sabtu pukul 19.00 WIB.</p>
+        </div>
+        <button class="p-4 bg-primary text-on-primary rounded-full shadow-lg shadow-primary/20 shrink-0"><span class="material-symbols-outlined">video_call</span></button>
+      </div>
+
+    </div><!-- /grid -->
+  </div><!-- /content -->
+</div>
+
+<!-- Background -->
+<div class="fixed top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/8 blur-[150px] rounded-full -z-10 animate-pulse"></div>
+<div class="fixed bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-secondary-container/10 blur-[150px] rounded-full -z-10"></div>
+
+<script id="bc-nav-script">
+(function () {
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest('a');
+    if (a && a.getAttribute('href') && a.getAttribute('href') !== '#') return;
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const t = (btn.innerText || '').toLowerCase();
+    if (/notifications/.test(t)) { e.preventDefault(); window.location.href='notifications_center.html'; }
+    else if (/settings/.test(t)) { e.preventDefault(); window.location.href='settings_preferences.html'; }
+    else if (/connect wallet/.test(t)) { e.preventDefault(); window.location.href='wallet_connect.html'; }
+  });
+})();
+</script>
+<script src="shared-script.js"></script>
+</body>
+</html>

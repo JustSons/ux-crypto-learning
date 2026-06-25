@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | Crypkan</title>
+  <meta name="description" content="Atur level belajar, preferensi risiko, filter berita, dan mode beginner-safe di Crypkan.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Sidebar Navigation -->
+  <aside class="hidden md:flex flex-col h-full py-6 space-y-4 z-50 overflow-y-auto fixed left-0 top-0 w-[280px] bg-surface-container border-r border-outline-variant" style="width:280px; position:fixed; left:0; top:0; height:100%; z-index:50; background:#1f1f27; border-right:1px solid #464554; display:flex; flex-direction:column; padding:24px 0;">
+    <div class="px-6 mb-8 shrink-0" style="padding:0 24px; margin-bottom:32px;">
+      <a href="dashboard_market_overview_2.html" class="flex items-center gap-3" style="text-decoration:none; display:flex; align-items:center; gap:0px;">
+        <img src="Crypkan.png" alt="Crypkan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
+        <span class="text-headline-md font-bold text-primary m-0" style="font-size:19px; line-height:26px; font-weight:800; color:#c0c1ff; margin:0 0 0 -14px; white-space:nowrap; letter-spacing:-0.02em;">Crypkan</span>
+      </a>
+    </div>
+    <nav class="flex-1 px-4 space-y-1" style="flex:1; padding:0 16px; display:flex; flex-direction:column; gap:4px;">
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="dashboard_market_overview_2.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="market_news_analysis.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">newspaper</span><span>Market News</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="community_safe_discussions.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">groups</span><span>Community</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="education_learning_path.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">school</span><span>Education</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="simulation_guided_trading.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">monitoring</span><span>Simulation</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="glossary_blockchain_defined_interactive.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">menu_book</span><span>Glossary</span></a>
+    </nav>
+    <div class="px-6 pt-6 mt-auto pb-6" style="padding:24px 24px; margin-top:auto;">
+      <a href="prototype-map.html" class="w-full bg-surface-container-high text-on-surface-variant border border-outline-variant py-3 rounded-xl font-bold text-label-sm hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px; border-radius:12px; background:#292932; border:1px solid #464554; color:#c7c4d7; font-weight:700; font-size:12px; text-decoration:none;"><span class="material-symbols-outlined text-[18px]" style="font-size:18px;">map</span>Prototype Map</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main" style="margin-left:280px; min-height:100vh;">
+    <header class="top">
+      <input class="search" placeholder="Search markets, news, lessons..." onkeydown="if(event.key==='Enter') showToast('Search berjalan: '+this.value)">
+      <div class="icons">
+        <button class="iconbtn" data-go="notifications" title="Notifications"><span class="material-symbols-outlined">notifications</span></button>
+        <button class="iconbtn" data-go="settings" title="Settings"><span class="material-symbols-outlined">settings</span></button>
+        <button class="wallet" data-go="wallet">Connect Wallet</button>
+        <div class="avatar" data-go="profile">K</div>
+      </div>
+    </header>
+
+    <section class="content">
+      <h1 class="h1">Settings</h1>
+      <p class="page-lead">Atur level belajar, preferensi risiko, filter berita, dan mode beginner-safe.</p>
+
+      <div class="grid two">
+        <form class="card" id="settingsForm">
+          <span class="pill">Personalization</span>
+          <h2 style="margin-top:14px">Preferences</h2>
+
+          <div class="field">
+            <label for="level">Learning Level</label>
+            <select id="level">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="risk">Risk Preference</label>
+            <select id="risk">
+              <option>Conservative: 1% per trade</option>
+              <option selected>Balanced: 2% per trade</option>
+              <option>Aggressive: 5% per trade</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter">Default News Filter</label>
+            <select id="filter">
+              <option>Semua</option>
+              <option selected>Regulasi</option>
+              <option>Pasar</option>
+              <option>Teknologi</option>
+              <option>Risiko Tinggi</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lang">Language</label>
+            <select id="lang">
+              <option selected>Indonesia</option>
+              <option>English</option>
+            </select>
+          </div>
+
+          <label class="item" style="cursor:pointer;flex-direction:row;justify-content:space-between;background:var(--color-surface-container-low)">
+            <span>
+              <b>FOMO Warning</b>
+              <p class="text-muted" style="margin:4px 0 0;font-size:14px">Tampilkan checklist sebelum trading.</p>
+            </span>
+            <input checked type="checkbox" style="margin-top:4px">
+          </label>
+
+          <label class="item" style="cursor:pointer;flex-direction:row;justify-content:space-between;background:var(--color-surface-container-low);margin-top:8px">
+            <span>
+              <b>Beginner-safe Mode</b>
+              <p class="text-muted" style="margin:4px 0 0;font-size:14px">Gunakan bahasa sederhana dan jelaskan istilah teknikal.</p>
+            </span>
+            <input checked type="checkbox" style="margin-top:4px">
+          </label>
+
+          <div style="margin-top:24px">
+            <button class="btn primary" type="submit">Save Settings</button>
+          </div>
+        </form>
+
+        <aside class="card">
+          <h2>Fungsi Settings</h2>
+          <p class="text-muted">Pengaturan ini memengaruhi cara aplikasi menampilkan berita, edukasi, dan risiko. Untuk prototype, perubahan disimpan di localStorage browser.</p>
+          <div class="card" style="background:var(--color-surface-container-low);margin-top:16px">
+            <b>Current Mode</b>
+            <p class="text-muted" id="modeText" style="margin:6px 0 0">Intermediate · Balanced Risk · Regulasi</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="bc-toast"></div>
+
+<script>
+  const settingsForm = document.getElementById('settingsForm');
+  const modeText = document.getElementById('modeText');
+  const level = document.getElementById('level');
+  const risk = document.getElementById('risk');
+  const filter = document.getElementById('filter');
+  const lang = document.getElementById('lang');
+
+  settingsForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = { level: level.value, risk: risk.value, filter: filter.value, lang: lang.value };
+    localStorage.setItem('bcSettings', JSON.stringify(data));
+    modeText.textContent = data.level + ' · ' + data.risk.split(':')[0] + ' · ' + data.filter;
+    showToast('Settings berhasil disimpan.');
+  });
+
+  const saved = localStorage.getItem('bcSettings');
+  if (saved) {
+    try {
+      const d = JSON.parse(saved);
+      level.value = d.level || level.value;
+      risk.value = d.risk || risk.value;
+      filter.value = d.filter || filter.value;
+      lang.value = d.lang || lang.value;
+      modeText.textContent = d.level + ' · ' + String(d.risk).split(':')[0] + ' · ' + d.filter;
+    } catch (e) {}
+  }
+
+  const ROUTES = {
+    home: 'dashboard_market_overview_2.html',
+    dashboard: 'dashboard_market_overview_2.html',
+    market: 'market_news_analysis.html',
+    community: 'community_safe_discussions.html',
+    education: 'education_learning_path.html',
+    simulation: 'simulation_guided_trading.html',
+    glossary: 'glossary_blockchain_defined_interactive.html',
+    notifications: 'notifications_center.html',
+    settings: 'settings_preferences.html',
+    profile: 'user_profile.html',
+    wallet: 'wallet_connect.html',
+    newDiscussion: 'new_discussion_create.html'
+  };
+
+  function go(key) { location.href = ROUTES[key] || '#'; }
+
+  function showToast(msg) {
+    let el = document.getElementById('bc-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__bcToastTimer);
+    window.__bcToastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  document.addEventListener('click', e => {
+    const x = e.target.closest('[data-go]');
+    if (x) { e.preventDefault(); go(x.dataset.go); }
+  });
+</script>
+<script src="shared-script.js"></script>
+</body>
+</html>

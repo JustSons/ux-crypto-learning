@@ -1,0 +1,630 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared-styles.css"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #13131b;
+        }
+        .glass-panel {
+            background: rgba(31, 31, 39, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .checkbox-custom:checked + label .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        @keyframes modal-in {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modal-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-container": "#0d0096",
+                        "outline": "#908fa0",
+                        "on-secondary-fixed": "#000767",
+                        "surface-dim": "#13131b",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-tertiary-container": "#000703",
+                        "surface-container": "#1f1f27",
+                        "outline-variant": "#464554",
+                        "inverse-surface": "#e4e1ed",
+                        "primary-container": "#8083ff",
+                        "on-surface": "#e4e1ed",
+                        "tertiary": "#4edea3",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-fixed-variant": "#2f3aa3",
+                        "primary": "#c0c1ff",
+                        "surface-container-high": "#292932",
+                        "primary-fixed": "#e1e0ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "on-secondary": "#131e8c",
+                        "surface-container-low": "#1b1b23",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-tertiary": "#003824",
+                        "on-background": "#e4e1ed",
+                        "on-secondary-container": "#a8afff",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface": "#13131b",
+                        "secondary-container": "#2f3aa3",
+                        "inverse-on-surface": "#303038",
+                        "on-primary-fixed-variant": "#2f2ebe",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#00885d",
+                        "surface-bright": "#393841",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "secondary": "#bdc2ff",
+                        "surface-container-lowest": "#0d0d15",
+                        "on-surface-variant": "#c7c4d7",
+                        "inverse-primary": "#494bd6",
+                        "surface-container-highest": "#34343d",
+                        "secondary-fixed": "#e0e0ff",
+                        "background": "#13131b",
+                        "surface-variant": "#34343d",
+                        "surface-tint": "#c0c1ff",
+                        "on-primary": "#1000a9",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "card-padding": "24px",
+                        "gutter": "16px",
+                        "section-gap": "48px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-data": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "mono-data": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+
+<style id="bc-prototype-hotfix-style">
+  a[href="#"], button, article, .glass-card, [role="button"] { cursor: pointer; }
+  .bc-click-toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 99999; padding: 10px 14px; border-radius: 999px;
+    background: rgba(31,31,39,.94); color: #e4e1ed; border: 1px solid rgba(192,193,255,.35);
+    font: 600 12px/1.2 Inter, system-ui, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  }
+  .bc-click-toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+</style>
+
+</head>
+<body class="bg-surface text-on-surface overflow-hidden">
+<!-- App Shell Background Mock -->
+<div class="fixed inset-0 z-0 flex blur-md opacity-20 pointer-events-none">
+<aside class="w-[280px] h-full bg-surface-container border-r border-outline-variant py-6 px-4">
+<div class="h-8 w-32 bg-outline-variant rounded mb-10"></div>
+<div class="space-y-4">
+<div class="h-10 bg-secondary-container rounded"></div>
+<div class="h-10 bg-outline-variant/20 rounded"></div>
+<div class="h-10 bg-outline-variant/20 rounded"></div>
+</div>
+</aside>
+<main class="flex-1 p-10">
+<div class="grid grid-cols-12 gap-6">
+<div class="col-span-8 h-64 bg-surface-container-high rounded-xl"></div>
+<div class="col-span-4 h-64 bg-surface-container-high rounded-xl"></div>
+<div class="col-span-12 h-96 bg-surface-container-high rounded-xl"></div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="modalOverlay">
+<!-- Pre-Trade Checklist Modal -->
+<div class="animate-modal w-full max-w-[520px] glass-panel rounded-xl overflow-hidden shadow-2xl">
+<!-- Header Section -->
+<div class="p-card-padding border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Pre-Trade Checklist</h2>
+<p class="text-label-md font-label-md text-on-surface-variant">Prevent impulsive decisions</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" id="closeModal">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Content Body -->
+<div class="p-card-padding space-y-6">
+<!-- Context Image / Graphic -->
+<div class="relative h-24 w-full rounded-lg overflow-hidden mb-6">
+<img class="w-full h-full object-cover opacity-50" data-alt="A macro shot of a sleek, dark trading terminal screen showing glowing indigo and emerald green candlestick charts. The lighting is low and cinematic, focusing on the sharp lines of a crypto data interface. The overall atmosphere is professional, calm, and highly technical, reflecting a high-end fintech education aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_ncQ-X3xW6eEZyXaXBLeIrKE78aeqXB51hw-Mfe8Fklb2yI84wKIPPXEtWsB-tKebHunkwx92YKVT42ebf--usf9ecw54QzTot-IDOWzEGHDlE0emjT2y5AWw7D8OhIpKHGzkaBbv426HvSKh3jDOxqVBRbGlYtD7aRTCt1_Z-OIjlrxXqG2_yq72ddSD6wrcGc8J1tLCkorbf78uT5jC0QRVTQ74g6xmT1DZHWxJIuAiZcwWSY_n-lU4Sc9WnT0_oEC1HA03EQ"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container via-transparent to-surface-container"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-label-md font-label-md text-primary tracking-widest uppercase">Rationality Check</span>
+</div>
+</div>
+<!-- Checklist Items -->
+<div class="space-y-4" id="checklistContainer">
+<!-- Item 1 -->
+<div class="group flex items-start gap-4 p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="relative flex items-center pt-0.5">
+<input class="checkbox-custom peer h-6 w-6 rounded border-outline-variant bg-surface-container-high text-primary focus:ring-primary focus:ring-offset-surface cursor-pointer" id="check-fomo" type="checkbox"/>
+<span class="material-symbols-outlined pointer-events-none absolute text-primary opacity-0 scale-50 transition-all left-0.5 check-icon" data-icon="check">check</span>
+</div>
+<label class="flex-1 cursor-pointer" for="check-fomo">
+<span class="block text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Is this a FOMO buy?</span>
+<span class="block text-label-sm font-label-sm text-on-surface-variant">Are you entering because of a social media hype or a sudden green candle?</span>
+</label>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-start gap-4 p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="relative flex items-center pt-0.5">
+<input class="checkbox-custom peer h-6 w-6 rounded border-outline-variant bg-surface-container-high text-primary focus:ring-primary focus:ring-offset-surface cursor-pointer" id="check-stoploss" type="checkbox"/>
+<span class="material-symbols-outlined pointer-events-none absolute text-primary opacity-0 scale-50 transition-all left-0.5 check-icon" data-icon="check">check</span>
+</div>
+<label class="flex-1 cursor-pointer" for="check-stoploss">
+<span class="block text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Is my stop-loss set?</span>
+<span class="block text-label-sm font-label-sm text-on-surface-variant">Confirm that your exit strategy is programmed and the risk level is acceptable.</span>
+</label>
+</div>
+<!-- Item 3 -->
+<div class="group flex items-start gap-4 p-4 rounded-lg bg-surface-container-low border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="relative flex items-center pt-0.5">
+<input class="checkbox-custom peer h-6 w-6 rounded border-outline-variant bg-surface-container-high text-primary focus:ring-primary focus:ring-offset-surface cursor-pointer" id="check-risk" type="checkbox"/>
+<span class="material-symbols-outlined pointer-events-none absolute text-primary opacity-0 scale-50 transition-all left-0.5 check-icon" data-icon="check">check</span>
+</div>
+<label class="flex-1 cursor-pointer" for="check-risk">
+<span class="block text-body-md font-body-md text-on-surface group-hover:text-primary transition-colors">Do I understand the risk?</span>
+<span class="block text-label-sm font-label-sm text-on-surface-variant">Are you comfortable losing the maximum amount defined for this specific position?</span>
+</label>
+</div>
+</div>
+<!-- Credibility Indicator -->
+<div class="p-4 rounded-lg border border-outline-variant/30 bg-surface-container-lowest">
+<div class="flex justify-between items-center mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Confirmation Progress</span>
+<span class="text-label-sm font-label-sm text-primary" id="progressText">0/3 Completed</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-tertiary w-0 transition-all duration-500 ease-out" id="progressBar"></div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-card-padding bg-surface-container-high flex flex-col sm:flex-row gap-3">
+<button class="flex-1 h-12 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors order-2 sm:order-1" id="cancelBtn">
+                    Cancel Trade
+                </button>
+<button class="flex-1 h-12 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2 opacity-50 cursor-not-allowed order-1 sm:order-2" disabled="" id="confirmBtn">
+<span>Confirm &amp; Proceed</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.checkbox-custom');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const confirmBtn = document.getElementById('confirmBtn');
+            const closeModal = document.getElementById('closeModal');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const modalOverlay = document.getElementById('modalOverlay');
+
+            const updateProgress = () => {
+                const checkedCount = Array.from(checkboxes).filter(cb => cb.checked).length;
+                const totalCount = checkboxes.length;
+                const percentage = (checkedCount / totalCount) * 100;
+
+                progressBar.style.width = `${percentage}%`;
+                progressText.innerText = `${checkedCount}/${totalCount} Completed`;
+
+                if (checkedCount === totalCount) {
+                    confirmBtn.disabled = false;
+                    confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    confirmBtn.classList.add('shadow-[0_0_15px_rgba(192,193,255,0.4)]');
+                } else {
+                    confirmBtn.disabled = true;
+                    confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                    confirmBtn.classList.remove('shadow-[0_0_15px_rgba(192,193,255,0.4)]');
+                }
+            };
+
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', updateProgress);
+                // Allow clicking the parent container to toggle checkbox
+                cb.closest('.group').addEventListener('click', (e) => {
+                    if (e.target !== cb && e.target.tagName !== 'LABEL') {
+                        cb.checked = !cb.checked;
+                        updateProgress();
+                    }
+                });
+            });
+
+            // Close actions
+            const closeFlow = () => {
+                modalOverlay.style.opacity = '0';
+                modalOverlay.style.transition = 'opacity 0.2s ease-out';
+                setTimeout(() => {
+                    alert('Action cancelled. Returning to trade dashboard.');
+                }, 200);
+            };
+
+            closeModal.addEventListener('click', closeFlow);
+            cancelBtn.addEventListener('click', closeFlow);
+
+            confirmBtn.addEventListener('click', () => {
+                if(!confirmBtn.disabled) {
+                    confirmBtn.innerHTML = `<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span><span>Processing...</span>`;
+                    setTimeout(() => {
+                        alert('Trade confirmed! Stay disciplined.');
+                        confirmBtn.innerHTML = `<span>Confirm & Proceed</span><span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>`;
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+
+<script id="bc-prototype-hotfix-script">
+(function () {
+  const routes = {
+    onboarding: 'onboarding_choose_your_level_2.html',
+    home: 'dashboard_market_overview_2.html',
+    dashboard: 'dashboard_market_overview_2.html',
+    market: 'market_news_analysis.html',
+    news: 'market_news_analysis.html',
+    detail: 'news_detail_analysis_credibility.html',
+    shilling: 'shilling_check_credibility_tool.html',
+    community: 'community_safe_discussions.html',
+    validate: 'validate_entry_post_your_trade_idea.html',
+    education: 'education_learning_path.html',
+    glossary: 'glossary_blockchain_defined_interactive.html',
+    simulation: 'simulation_guided_trading.html',
+    guided: 'guided_simulation_step_by_step_trade.html',
+    checklist: 'pre_trade_checklist_mindful_trading.html',
+    result: 'trade_result_analysis_feedback.html'
+  };
+
+  function pageName() {
+    const parts = location.pathname.split('/').filter(Boolean);
+    return parts.length >= 2 ? parts[parts.length - 2] : '';
+  }
+
+  function go(route) {
+    const url = routes[route];
+    if (url) window.location.href = url;
+  }
+
+  function norm(text) {
+    return (text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function showToast(message) {
+    let toast = document.querySelector('.bc-click-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.className = 'bc-click-toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add('show');
+    window.clearTimeout(window.__bc_toast_timer);
+    window.__bc_toast_timer = window.setTimeout(() => toast.classList.remove('show'), 900);
+  }
+
+  function routeFromText(text, currentPage) {
+    const t = norm(text);
+
+    // Universal sidebar/menu labels
+    if (/\b(home|dashboard|beranda)\b/.test(t)) return 'home';
+    if (/(market news|market|explore|berita|news|analisa lengkap|lihat analisa|wajib dibaca|risiko tinggi)/.test(t)) return 'market';
+    if (/(shilling|cek.*promosi|credibility|kredibilitas|analisis informasi)/.test(t)) return 'shilling';
+    if (/(community|komunitas|forum|diskusikan|tanya komunitas|komunitas pemula)/.test(t)) return 'community';
+    if (/(education|edukasi|belajar|learning path|kamus|glosarium|glossary|materi|pelajari|mulai dari sini)/.test(t)) return 'education';
+    if (/(simulation|simulasi|virtual trading|coba simulasi|mulai simulasi|trading room)/.test(t)) return 'simulation';
+
+    // Onboarding CTA
+    if (/(continue as|mulai belajar|get started|deep dive|master level)/.test(t) && currentPage.includes('onboarding')) return 'home';
+
+    // News/detail routing
+    if (/(baca detail|baca selengkapnya|read more|continue reading|sec|etf|blackrock|coinbase|regulasi|article|artikel)/.test(t)) {
+      if (currentPage.includes('news_detail')) return 'market';
+      return 'detail';
+    }
+    if (/(fakta vs opini|validasi informasi|kenapa berita ini penting)/.test(t)) return 'detail';
+
+    // Community routes
+    if (/(tulis diskusi|pertanyaan baru|validasi rencana entry|post your trade|entry idea|submit idea|kirim untuk validasi)/.test(t)) return 'validate';
+    if (/(beri masukan|lihat validasi|support|resistance|fomo|jawaban terbaik)/.test(t) && currentPage.includes('community')) return 'validate';
+
+    // Education/glossary routes
+    if (/(fomo|stop-loss|stop loss|market cap|candlestick|support|resistance|bullish|bearish|volume|simpan ke daftar belajar|coba di simulasi)/.test(t)) {
+      if (/(coba di simulasi|stop-loss|stop loss|risk|risiko)/.test(t)) return 'simulation';
+      return 'glossary';
+    }
+    if (/(mulai|lanjut ke modul|mini quiz|kuis)/.test(t) && currentPage.includes('education')) return 'glossary';
+
+    // Trading/risk routes
+    if (/(start trading|trade now|lanjutkan|cek risiko|risk calculator|hitung posisi|stop-loss planner|jalankan simulasi|buy|sell|submit|order)/.test(t)) {
+      if (currentPage.includes('pre_trade')) return 'simulation';
+      if (currentPage.includes('guided')) return 'result';
+      if (currentPage.includes('simulation_guided_trading')) return 'result';
+      return 'checklist';
+    }
+    if (/(guided simulation|mode panduan|panduan)/.test(t)) return 'guided';
+    if (/(coba lagi|try again)/.test(t)) return 'simulation';
+
+    return null;
+  }
+
+  function enhanceSidebarLinks() {
+    const anchors = document.querySelectorAll('a');
+    anchors.forEach((a) => {
+      const t = norm(a.textContent);
+      let route = null;
+      if (/\b(home|dashboard|beranda)\b/.test(t)) route = 'home';
+      else if (/(market|explore|news|berita)/.test(t)) route = 'market';
+      else if (/shilling/.test(t)) route = 'shilling';
+      else if (/(community|komunitas|forum)/.test(t)) route = 'community';
+      else if (/(education|edukasi|belajar|learn|glosarium)/.test(t)) route = 'education';
+      else if (/(simulation|simulasi|trading)/.test(t)) route = 'simulation';
+      if (route) a.setAttribute('href', routes[route]);
+    });
+  }
+
+  function addGuideButton() {
+    const current = pageName();
+    if (current.includes('onboarding')) return;
+    if (document.getElementById('bc-guide-shortcut')) return;
+    const btn = document.createElement('button');
+    btn.id = 'bc-guide-shortcut';
+    btn.type = 'button';
+    btn.textContent = 'Prototype Map';
+    btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99998;background:#c0c1ff;color:#1000a9;border:0;border-radius:999px;padding:10px 14px;font:700 12px Inter,system-ui;box-shadow:0 10px 30px rgba(0,0,0,.35);';
+    btn.addEventListener('click', function () { window.location.href = 'prototype-map.html'; });
+    document.body.appendChild(btn);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    enhanceSidebarLinks();
+    addGuideButton();
+  });
+
+  document.addEventListener('click', function (event) {
+    const current = pageName();
+    const clickable = event.target.closest('a, button, article, .glass-card, [role="button"]');
+    if (!clickable) return;
+
+    const href = clickable.getAttribute && clickable.getAttribute('href');
+    if (href && href !== '#' && !href.includes('{{DATA:SCREEN')) {
+      return; // allow real anchor navigation
+    }
+
+    const route = routeFromText(clickable.textContent || clickable.getAttribute('aria-label') || '', current);
+    if (route) {
+      event.preventDefault();
+      go(route);
+    } else if (href === '#' || clickable.tagName === 'BUTTON') {
+      if (!clickable.disabled) showToast('Elemen ini belum punya halaman tujuan khusus.');
+    }
+  });
+})();
+</script>
+
+
+
+<script id="bc-final-operability-patch">
+(function () {
+  const ROUTES = {
+    home: 'dashboard_market_overview_2.html',
+    dashboard: 'dashboard_market_overview_2.html',
+    market: 'market_news_analysis.html',
+    news: 'market_news_analysis.html',
+    detail: 'news_detail_analysis_credibility.html',
+    shilling: 'shilling_check_credibility_tool.html',
+    community: 'community_safe_discussions.html',
+    validate: 'validate_entry_post_your_trade_idea.html',
+    newDiscussion: 'new_discussion_create.html',
+    education: 'education_learning_path.html',
+    glossary: 'glossary_blockchain_defined_interactive.html',
+    simulation: 'simulation_guided_trading.html',
+    guided: 'guided_simulation_step_by_step_trade.html',
+    checklist: 'pre_trade_checklist_mindful_trading.html',
+    result: 'trade_result_analysis_feedback.html',
+    notifications: 'notifications_center.html',
+    settings: 'settings_preferences.html',
+    profile: 'user_profile.html',
+    wallet: 'wallet_connect.html'
+  };
+
+  function go(route) {
+    const url = ROUTES[route];
+    if (url) window.location.href = url;
+  }
+
+  function textOf(el) {
+    return (el && (el.innerText || el.textContent || el.getAttribute('aria-label') || '') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  function toast(message, type) {
+    let el = document.querySelector('#bc-final-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'bc-final-toast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:14px;background:#1f1f27;color:#e4e1ed;border:1px solid #464554;box-shadow:0 18px 50px rgba(0,0,0,.45);font:700 13px/1.4 Inter,system-ui,sans-serif;opacity:0;transition:opacity .16s ease,transform .16s ease;';
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.style.borderColor = type === 'error' ? '#ffb4ab' : '#4edea3';
+    el.style.opacity = '1';
+    el.style.transform = 'translateX(-50%) translateY(-4px)';
+    clearTimeout(window.__bcFinalToastTimer);
+    window.__bcFinalToastTimer = setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-50%)';
+    }, 1900);
+  }
+
+  function findAmountInput() {
+    const inputs = Array.from(document.querySelectorAll('input'));
+    let byPlaceholder = inputs.find(i => (i.getAttribute('placeholder') || '').toLowerCase().includes('0.00') && !String(i.value || '').includes('42350'));
+    if (byPlaceholder) return byPlaceholder;
+    let byLabel = null;
+    document.querySelectorAll('label').forEach(label => {
+      if ((label.textContent || '').toLowerCase().includes('amount')) {
+        const block = label.closest('div');
+        byLabel = block ? block.querySelector('input') : byLabel;
+      }
+    });
+    return byLabel || inputs.find(i => /amount|jumlah/i.test(i.name || i.id || '')) || null;
+  }
+
+  function setAmountByPercent(percentText) {
+    const amount = findAmountInput();
+    if (!amount) return false;
+    const pct = parseInt(percentText, 10) || 0;
+    const sample = {25:'0.0590',50:'0.1181',75:'0.1771',100:'0.2361'}[pct] || '0.01';
+    amount.value = sample;
+    amount.dispatchEvent(new Event('input', {bubbles:true}));
+    amount.classList.remove('border-error');
+    amount.style.borderColor = '#4edea3';
+    toast(`Amount otomatis terisi ${sample} BTC (${pct}%).`);
+    return true;
+  }
+
+  function validateExecuteOrder(btn, event) {
+    const amount = findAmountInput();
+    const value = amount ? parseFloat(String(amount.value || '').replace(',', '.')) : NaN;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    if (!amount || !Number.isFinite(value) || value <= 0) {
+      if (amount) {
+        amount.focus();
+        amount.style.borderColor = '#ffb4ab';
+        amount.style.boxShadow = '0 0 0 3px rgba(255,180,171,.16)';
+      }
+      let error = document.querySelector('#bc-order-error');
+      if (!error && amount) {
+        error = document.createElement('p');
+        error.id = 'bc-order-error';
+        error.style.cssText = 'margin-top:8px;color:#ffb4ab;font:700 12px/1.4 Inter,system-ui,sans-serif;';
+        amount.closest('div').appendChild(error);
+      }
+      if (error) error.textContent = 'Amount wajib diisi lebih dari 0 sebelum Execute Buy Order.';
+      toast('Order belum bisa dieksekusi: Amount masih kosong.', 'error');
+      return false;
+    }
+
+    btn.disabled = true;
+    btn.style.opacity = '.72';
+    btn.innerHTML = '<span style="display:inline-flex;gap:8px;align-items:center;justify-content:center;"><span class="material-symbols-outlined">progress_activity</span> Processing order...</span>';
+    toast('Order valid. Simulasi sedang diproses...');
+    setTimeout(() => go('result'), 850);
+    return true;
+  }
+
+  function enhanceTopNav() {
+    // Make top icons visually clickable and add direct fallback listeners.
+    document.querySelectorAll('button, a, img').forEach(el => {
+      const t = textOf(el);
+      if (/notifications|settings|connect wallet/.test(t) || el.matches('img[alt*="Avatar"], img[alt*="User"]')) {
+        el.style.cursor = 'pointer';
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', enhanceTopNav);
+
+  document.addEventListener('click', function (event) {
+    const target = event.target;
+    const clickable = target.closest('button, a, article, .glass-card, [role="button"], img');
+    if (!clickable) return;
+
+    const t = textOf(clickable);
+    const iconText = textOf(target.closest('.material-symbols-outlined'));
+
+    // Top navbar: notification, settings, profile avatar, wallet.
+    if (t.includes('notifications') || iconText.includes('notifications')) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('notifications'); return;
+    }
+    if (t.includes('settings') || iconText.includes('settings')) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('settings'); return;
+    }
+    if (t.includes('connect wallet')) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('wallet'); return;
+    }
+    if (clickable.matches('img[alt*="Avatar"], img[alt*="User"]') || target.closest('div')?.querySelector?.('img[alt*="Avatar"], img[alt*="User"]') === target) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('profile'); return;
+    }
+
+    // Community CTA.
+    if (/new discussion|tulis diskusi baru|pertanyaan baru/.test(t)) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); go('newDiscussion'); return;
+    }
+
+    // Percent amount shortcuts in trading form.
+    if (/^(25|50|75|100)%$/.test(t)) {
+      event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); setAmountByPercent(t); return;
+    }
+
+    // Trading execution must validate amount first.
+    if (/execute\s+(buy|sell)\s+order|jalankan order|submit order/i.test(t)) {
+      validateExecuteOrder(clickable, event); return;
+    }
+  }, true);
+})();
+</script>
+<script src="shared-script.js"></script>
+</body></html>

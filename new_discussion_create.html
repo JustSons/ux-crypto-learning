@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Discussion | Crypkan</title>
+  <meta name="description" content="Buat pertanyaan atau validasi rencana entry dengan format yang aman, jelas, dan berbasis data.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared-styles.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Sidebar Navigation -->
+  <aside class="hidden md:flex flex-col h-full py-6 space-y-4 z-50 overflow-y-auto fixed left-0 top-0 w-[280px] bg-surface-container border-r border-outline-variant" style="width:280px; position:fixed; left:0; top:0; height:100%; z-index:50; background:#1f1f27; border-right:1px solid #464554; display:flex; flex-direction:column; padding:24px 0;">
+    <div class="px-6 mb-8 shrink-0" style="padding:0 24px; margin-bottom:32px;">
+      <a href="dashboard_market_overview_2.html" class="flex items-center gap-3" style="text-decoration:none; display:flex; align-items:center; gap:0px;">
+        <img src="Crypkan.png" alt="Crypkan Logo" class="w-[72px] h-[72px] rounded-2xl object-contain shrink-0" style="width:72px; height:72px; min-width:72px; object-fit:contain; border-radius:14px; flex-shrink:0;" />
+        <span class="text-headline-md font-bold text-primary m-0" style="font-size:19px; line-height:26px; font-weight:800; color:#c0c1ff; margin:0 0 0 -14px; white-space:nowrap; letter-spacing:-0.02em;">Crypkan</span>
+      </a>
+    </div>
+    <nav class="flex-1 px-4 space-y-1" style="flex:1; padding:0 16px; display:flex; flex-direction:column; gap:4px;">
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="dashboard_market_overview_2.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">dashboard</span><span>Dashboard</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="market_news_analysis.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">newspaper</span><span>Market News</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="community_safe_discussions.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">groups</span><span>Community</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="education_learning_path.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">school</span><span>Education</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="simulation_guided_trading.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">monitoring</span><span>Simulation</span></a>
+      <a class="flex items-center gap-4 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" href="glossary_blockchain_defined_interactive.html" style="display:flex; align-items:center; gap:16px; padding:12px 16px; border-radius:12px; text-decoration:none; color:#c7c4d7; font-weight:500;"><span class="material-symbols-outlined">menu_book</span><span>Glossary</span></a>
+    </nav>
+    <div class="px-6 pt-6 mt-auto pb-6" style="padding:24px 24px; margin-top:auto;">
+      <a href="prototype-map.html" class="w-full bg-surface-container-high text-on-surface-variant border border-outline-variant py-3 rounded-xl font-bold text-label-sm hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:12px; border-radius:12px; background:#292932; border:1px solid #464554; color:#c7c4d7; font-weight:700; font-size:12px; text-decoration:none;"><span class="material-symbols-outlined text-[18px]" style="font-size:18px;">map</span>Prototype Map</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main" style="margin-left:280px; min-height:100vh;">
+    <header class="top">
+      <input class="search" placeholder="Search markets, news, lessons..." onkeydown="if(event.key==='Enter') showToast('Search berjalan: '+this.value)">
+      <div class="icons">
+        <button class="iconbtn" data-go="notifications" title="Notifications"><span class="material-symbols-outlined">notifications</span></button>
+        <button class="iconbtn" data-go="settings" title="Settings"><span class="material-symbols-outlined">settings</span></button>
+        <button class="wallet" data-go="wallet">Connect Wallet</button>
+        <div class="avatar" data-go="profile">K</div>
+      </div>
+    </header>
+
+    <section class="content">
+      <h1 class="h1">New Discussion</h1>
+      <p class="page-lead">Buat pertanyaan atau validasi rencana entry dengan format yang aman, jelas, dan berbasis data.</p>
+
+      <div class="grid two">
+        <form class="card" id="discussionForm">
+          <span class="pill">Beginner-safe forum</span>
+          <h2 style="margin-top:16px">Buat Diskusi Baru</h2>
+          <p class="text-muted">Gunakan form ini untuk bertanya, meminta validasi berita, atau memvalidasi rencana entry dengan format yang lebih terarah.</p>
+
+          <div class="field">
+            <label for="category">Kategori</label>
+            <select id="category">
+              <option>Pertanyaan Pemula</option>
+              <option>Validasi Berita / Shilling</option>
+              <option>Validasi Rencana Entry</option>
+              <option>Mindset &amp; FOMO</option>
+              <option>Technical Analysis</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="titleInput">Judul Diskusi</label>
+            <input id="titleInput" type="text" placeholder="Contoh: Apakah berita ETF ini valid atau cuma hype?">
+          </div>
+
+          <div class="field">
+            <label for="bodyInput">Isi Pertanyaan</label>
+            <textarea id="bodyInput" placeholder="Tulis konteks, koin yang dibahas, sumber informasi, dan bagian yang ingin kamu validasi..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Opsional: Data Trading</label>
+            <input type="text" placeholder="Coin / pair, contoh: BTC/USDT" style="margin-bottom:8px">
+            <input type="text" placeholder="Entry price" style="margin-bottom:8px">
+            <input type="text" placeholder="Stop-loss" style="margin-bottom:8px">
+            <input type="text" placeholder="Target profit">
+          </div>
+
+          <div class="card" style="background:var(--color-surface-container-low);margin-bottom:20px">
+            <h3>Checklist sebelum posting</h3>
+            <label class="item" style="background:transparent;padding:8px 0;gap:12px;justify-content:flex-start">
+              <input type="checkbox"> Saya sudah menyertakan sumber/konteks
+            </label>
+            <label class="item" style="background:transparent;padding:8px 0;gap:12px;justify-content:flex-start">
+              <input type="checkbox"> Saya ingin masukan berbasis data, bukan ajakan beli
+            </label>
+            <label class="item" style="background:transparent;padding:8px 0;gap:12px;justify-content:flex-start">
+              <input type="checkbox"> Saya terbuka jika ada risiko atau bias analisa
+            </label>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn primary" type="submit">Post Discussion</button>
+            <a class="btn secondary" href="community_safe_discussions.html">Kembali ke Forum</a>
+          </div>
+        </form>
+
+        <aside class="card">
+          <h2>Template Cepat</h2>
+          <div class="list">
+            <button class="btn secondary" type="button" onclick="fillTemplate('shilling')">Apakah ini shilling?</button>
+            <button class="btn secondary" type="button" onclick="fillTemplate('entry')">Validasi rencana entry</button>
+            <button class="btn secondary" type="button" onclick="fillTemplate('term')">Tanya istilah dasar</button>
+          </div>
+
+          <div class="card" style="background:var(--color-surface-container-low);margin-top:20px">
+            <h3>Aturan Ruang Aman</h3>
+            <p class="text-muted">Tidak ada pertanyaan yang terlalu dasar. Jawaban yang merendahkan pemula tidak sesuai dengan tujuan komunitas.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="bc-toast"></div>
+
+<script>
+  function fillTemplate(type) {
+    const title = document.getElementById('titleInput');
+    const body = document.getElementById('bodyInput');
+    const category = document.getElementById('category');
+    if (type === 'shilling') {
+      category.value = 'Validasi Berita / Shilling';
+      title.value = 'Apakah informasi ini termasuk shilling?';
+      body.value = 'Saya melihat konten/influencer yang mengatakan coin ini akan naik besar. Sumbernya: ... Data yang saya temukan: ... Bagian yang membuat saya ragu: ...';
+    }
+    if (type === 'entry') {
+      category.value = 'Validasi Rencana Entry';
+      title.value = 'Validasi rencana entry saya di area support';
+      body.value = 'Saya ingin entry karena harga mendekati support. Alasan teknikal: ... Risiko yang saya lihat: ... Mohon validasi apakah rencana ini terlalu FOMO atau sudah masuk akal.';
+    }
+    if (type === 'term') {
+      category.value = 'Pertanyaan Pemula';
+      title.value = 'Apa arti istilah ini dalam crypto?';
+      body.value = 'Saya sering melihat istilah ini di komunitas, tapi masih bingung. Bisa dijelaskan dengan bahasa sederhana dan contoh?';
+    }
+    showToast('Template sudah dimasukkan.');
+  }
+
+  document.getElementById('discussionForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const title = document.getElementById('titleInput');
+    const body = document.getElementById('bodyInput');
+    if (!title.value.trim() || !body.value.trim()) {
+      showToast('Judul dan isi pertanyaan wajib diisi.');
+      return;
+    }
+    showToast('Diskusi berhasil dibuat. Mengarahkan ke forum...');
+    setTimeout(() => location.href = 'community_safe_discussions.html', 1100);
+  });
+
+  const ROUTES = {
+    home: 'dashboard_market_overview_2.html',
+    dashboard: 'dashboard_market_overview_2.html',
+    market: 'market_news_analysis.html',
+    community: 'community_safe_discussions.html',
+    education: 'education_learning_path.html',
+    simulation: 'simulation_guided_trading.html',
+    glossary: 'glossary_blockchain_defined_interactive.html',
+    notifications: 'notifications_center.html',
+    settings: 'settings_preferences.html',
+    profile: 'user_profile.html',
+    wallet: 'wallet_connect.html',
+    newDiscussion: 'new_discussion_create.html'
+  };
+
+  function go(key) { location.href = ROUTES[key] || '#'; }
+
+  function showToast(msg) {
+    let el = document.getElementById('bc-toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window.__bcToastTimer);
+    window.__bcToastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  document.addEventListener('click', e => {
+    const x = e.target.closest('[data-go]');
+    if (x) { e.preventDefault(); go(x.dataset.go); }
+  });
+</script>
+<script src="shared-script.js"></script>
+</body>
+</html>
